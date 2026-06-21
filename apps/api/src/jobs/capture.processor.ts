@@ -5,16 +5,12 @@ import { CAPTURE_QUEUE } from "@api/jobs/queue.constants";
 import { ClonerService } from "@api/cloner/cloner.service";
 import { LiquidRenderer } from "@api/cloner/services/LiquidRenderer";
 import { CaptureRepository } from "@api/captures/capture.repository";
-import type { PageDocument } from "@api/cloner/models/PageDocument";
 
 export interface CaptureJobData {
   url: string;
 }
 
-/**
- * Runs the capture pipeline as a BullMQ job. Concurrency is capped low — each
- * Playwright Chromium is ~300-500MB, so a spike must queue, not fork browsers.
- */
+// Concurrency capped: each Playwright Chromium is ~300-500MB, so spikes queue.
 @Processor(CAPTURE_QUEUE, { concurrency: 2 })
 export class CaptureProcessor extends WorkerHost {
   private readonly logger = new Logger(CaptureProcessor.name);
@@ -31,8 +27,7 @@ export class CaptureProcessor extends WorkerHost {
     const { url } = job.data;
     this.logger.log(`capture job ${job.id}: ${url}`);
     const extract = await this.cloner.extractStore(url);
-    const doc = extract.nodeTree as PageDocument;
-    const previewHtml = await this.renderer.render(doc);
+    const previewHtml = await this.renderer.render(extract.nodeTree);
     const entity = await this.captures.save(extract, "ready", previewHtml);
     return { captureId: entity.id };
   }

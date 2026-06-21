@@ -1,17 +1,17 @@
-import type { PageDocument, ElementOrTextNode } from "@api/cloner/models/PageDocument";
+import type { NodeTree, ElementOrTextNode } from "@api/cloner/models/node-tree.model";
 
 /**
  * Visitor traversal over a flat NodeId-keyed Node Tree (Visitor pattern).
  * Subclass and override visitElement / visitText / visitRaw.
  */
 export abstract class NodeTreeWalker<T> {
-  protected doc!: PageDocument;
+  protected doc!: NodeTree;
 
   protected abstract visitElement(node: ElementOrTextNode, children: T[]): T;
   protected abstract visitText(node: ElementOrTextNode): T;
   protected abstract visitRaw(node: ElementOrTextNode): T;
 
-  walk(doc: PageDocument, nodeId: string): T {
+  walk(doc: NodeTree, nodeId: string): T {
     this.doc = doc;
     return this.walkNode(nodeId);
   }

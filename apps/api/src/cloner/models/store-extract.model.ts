@@ -1,5 +1,5 @@
 import type { NodeTree } from "@api/cloner/models/node-tree.model";
-import type { ProductData } from "@api/cloner/models/PageDocument";
+import type { ProductData } from "@api/cloner/models/node-tree.model";
 
 export interface StoreExtract {
   source: string;

@@ -1,4 +1,4 @@
-import type { ElementOrTextNode, NodeId } from "@api/cloner/models/PageDocument";
+import type { ElementOrTextNode, NodeId } from "@api/cloner/models/node-tree.model";
 
 export interface RawCapture {
   root: NodeId;

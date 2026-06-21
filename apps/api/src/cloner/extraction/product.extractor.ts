@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { ProductData } from "@api/cloner/models/PageDocument";
+import type { ProductData } from "@api/cloner/models/node-tree.model";
 import { UA } from "@api/cloner/services/http";
 
 @Injectable()

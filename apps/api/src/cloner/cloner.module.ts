@@ -35,7 +35,7 @@ const SERVICES = [
   ClonerService,
 ];
 
-/** Page-cloning pipeline as injectable providers (DOM capture -> PageDocument -> HTML / Liquid). */
+// Capture + extraction + Liquid conversion providers.
 @Module({
   providers: SERVICES,
   exports: SERVICES,

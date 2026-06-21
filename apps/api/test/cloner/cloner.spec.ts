@@ -3,20 +3,18 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
 import { LiquidRenderer } from "@api/cloner/services/LiquidRenderer";
-import { ClonerPaths } from "@api/cloner/cloner-paths.service";
-import type { PageDocument } from "@api/cloner/models/PageDocument";
+import type { NodeTree } from "@api/cloner/models/node-tree.model";
 
 const fixture = join(__dirname, "../fixtures/bleame-crystal-hair-eraser.json");
-const paths = new ClonerPaths({ get: () => undefined } as never);
 
-let doc: PageDocument;
+let doc: NodeTree;
 beforeAll(() => {
   doc = JSON.parse(readFileSync(fixture, "utf8"));
 });
 
 describe("LiquidConverter", () => {
   it("emits a section with schema, linked css, and product bindings", () => {
-    const { liquid, css, template } = new LiquidConverter(paths).convert(doc);
+    const { liquid, css, template } = new LiquidConverter().convert(doc);
     expect(liquid).toContain("{% schema %}");
     expect(liquid).toContain("| asset_url | stylesheet_tag");
     if (doc.product) expect(liquid).toContain("{{ product.");
@@ -27,8 +25,7 @@ describe("LiquidConverter", () => {
 
 describe("LiquidRenderer", () => {
   it("renders a self-contained preview HTML from the node tree", async () => {
-    const converter = new LiquidConverter(paths);
-    const renderer = new LiquidRenderer(converter);
+    const renderer = new LiquidRenderer(new LiquidConverter());
     const html = await renderer.render(doc);
     expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
     expect(html).toContain("<title>Bleame Crystal Hair Eraser</title>");

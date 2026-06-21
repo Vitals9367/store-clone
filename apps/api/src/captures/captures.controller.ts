@@ -1,7 +1,6 @@
 import { Controller, Get, Header, NotFoundException, Param } from "@nestjs/common";
 import { CaptureRepository } from "@api/captures/capture.repository";
 import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
-import type { PageDocument } from "@api/cloner/models/PageDocument";
 
 @Controller("captures")
 export class CapturesController {
@@ -31,8 +30,6 @@ export class CapturesController {
   @Get(":id/liquid")
   async liquid(@Param("id") id: string): Promise<{ liquid: string; css: string; template: string }> {
     const extract = await this.captures.findJson(id);
-    // StoreExtract.nodeTree is PageDocument (alias)
-    const doc = extract.nodeTree as PageDocument;
-    return this.liquidConverter.convert(doc);
+    return this.liquidConverter.convert(extract.nodeTree);
   }
 }

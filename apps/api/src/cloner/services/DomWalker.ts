@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { Page } from "playwright";
-import type { ElementOrTextNode, NodeId } from "@api/cloner/models/PageDocument";
+import type { ElementOrTextNode, NodeId } from "@api/cloner/models/node-tree.model";
 import type { RawCapture } from "@api/cloner/capture/raw-capture.model";
 
 /**

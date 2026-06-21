@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { createHash } from "crypto";
 import { mkdirSync, writeFileSync } from "fs";
 import { join } from "path";
-import type { Asset, ElementOrTextNode, FontFace } from "@api/cloner/models/PageDocument";
+import type { Asset, ElementOrTextNode, FontFace } from "@api/cloner/models/node-tree.model";
 import { ClonerPaths } from "@api/cloner/cloner-paths.service";
 import { UA } from "@api/cloner/services/http";
 

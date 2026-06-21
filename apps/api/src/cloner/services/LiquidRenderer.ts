@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { Liquid } from "liquidjs";
-import type { PageDocument } from "@api/cloner/models/PageDocument";
+import type { NodeTree } from "@api/cloner/models/node-tree.model";
 import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
 
 @Injectable()
@@ -9,7 +9,7 @@ export class LiquidRenderer {
 
   constructor(private readonly converter: LiquidConverter) {}
 
-  async render(doc: PageDocument): Promise<string> {
+  async render(doc: NodeTree): Promise<string> {
     const { liquid: rawLiquid, css } = this.converter.convert(doc);
 
     // Strip {% schema %}...{% endschema %} — Shopify-only tag not supported by liquidjs

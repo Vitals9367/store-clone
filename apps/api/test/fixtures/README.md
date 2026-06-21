@@ -1,7 +1,7 @@
 # Test Fixtures
 
 Committed Node Tree snapshots used by the deterministic extractor and converter
-tests in slices 01 and 02. Each file is a full `PageDocument` / `NodeTree` JSON
+tests in slices 01 and 02. Each file is a full `NodeTree` JSON
 captured from one of the three required sample stores.
 
 ## Files
@@ -30,6 +30,6 @@ The test prints each `StoreExtract` so you can copy the `nodeTree` portion and
 save it under `apps/api/test/fixtures/<slug>.json`.
 
 Fixtures should be regenerated when:
-- The `PageDocument` / `NodeTree` model changes shape
+- The `NodeTree` model changes shape
 - A sample store updates its page structure significantly
 - The capture engine changes how it walks the DOM
