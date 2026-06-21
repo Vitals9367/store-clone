@@ -8,7 +8,7 @@ import {
   type ColorToken,
   type Typography,
   type PageMeta,
-} from "./api.js";
+} from "@web/api";
 
 export function App() {
   const [url, setUrl] = useState("https://bleame.com/products/crystal-hair-eraser");
