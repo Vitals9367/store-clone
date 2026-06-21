@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { extractTypography } from "@api/cloner/extraction/typography.extractor";
+import { extractTypography } from "@api/cloner/extractors/typography.extractor";
 import type { NodeTree } from "@api/cloner/models/node-tree.model";
 
 const FIXTURE = join(__dirname, "../../fixtures/bleame-crystal-hair-eraser.json");

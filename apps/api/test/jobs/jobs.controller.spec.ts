@@ -1,18 +1,20 @@
 import { describe, it, expect, vi } from "vitest";
 import { BadRequestException } from "@nestjs/common";
-import { JobsController } from "@api/jobs/jobs.controller";
-import type { JobsService } from "@api/jobs/jobs.service";
+import { PageClonesController } from "@api/page-clones/page-clones.controller";
+import type { PageCloneService } from "@api/page-clones/page-clone.service";
 
-function controller(enqueue = vi.fn().mockResolvedValue({ jobId: "1" })) {
-  const jobs = { enqueue } as unknown as JobsService;
-  return { ctrl: new JobsController(jobs), enqueue };
+function controller(enqueue = vi.fn().mockResolvedValue({ id: "1" })) {
+  const svc = { enqueue } as unknown as PageCloneService;
+  const repo = {} as any;
+  const converter = {} as any;
+  return { ctrl: new PageClonesController(svc, repo, converter), enqueue };
 }
 
-describe("JobsController.create", () => {
+describe("PageClonesController.create", () => {
   it("enqueues a valid http(s) url", async () => {
     const { ctrl, enqueue } = controller();
     const res = await ctrl.create({ url: "https://store.com/products/x" });
-    expect(res).toEqual({ jobId: "1" });
+    expect(res).toEqual({ id: "1" });
     expect(enqueue).toHaveBeenCalledWith("https://store.com/products/x");
   });
 

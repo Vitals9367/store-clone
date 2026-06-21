@@ -1,9 +1,9 @@
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-export type CaptureStatus = "queued" | "capturing" | "extracting" | "ready" | "failed";
+export type PageCloneStatus = "queued" | "processing" | "ready" | "failed";
 
-@Entity("captures")
-export class CaptureEntity {
+@Entity("page_clones")
+export class PageCloneEntity {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
@@ -14,13 +14,13 @@ export class CaptureEntity {
   slug!: string;
 
   @Column({ default: "queued" })
-  status!: CaptureStatus;
+  status!: PageCloneStatus;
 
   @Column({ name: "node_count", default: 0 })
   nodeCount!: number;
 
-  @Column({ name: "captured_at", type: "timestamptz", nullable: true })
-  capturedAt!: Date | null;
+  @Column({ name: "cloned_at", type: "timestamptz", nullable: true })
+  clonedAt!: Date | null;
 
   @Column({ name: "store_extract", type: "jsonb", nullable: true })
   storeExtract!: unknown | null;

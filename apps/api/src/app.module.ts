@@ -3,8 +3,7 @@ import { ConfigModule, ConfigService } from "@nestjs/config";
 import { BullModule } from "@nestjs/bullmq";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { validate, type Env } from "@api/config/env.validation";
-import { JobsModule } from "@api/jobs/jobs.module";
-import { CapturesModule } from "@api/captures/captures.module";
+import { PageClonesModule } from "@api/page-clones/page-clones.module";
 
 @Module({
   imports: [
@@ -27,8 +26,7 @@ import { CapturesModule } from "@api/captures/captures.module";
         },
       }),
     }),
-    JobsModule,
-    CapturesModule,
+    PageClonesModule,
   ],
 })
 export class AppModule {}

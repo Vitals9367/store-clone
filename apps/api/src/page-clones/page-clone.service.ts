@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectQueue } from "@nestjs/bullmq";
 import { Queue } from "bullmq";
-import { CAPTURE_QUEUE } from "@api/jobs/queue.constants";
-import type { CaptureJobData } from "@api/jobs/capture.processor";
+import { PAGE_CLONE_QUEUE } from "@api/page-clones/queue.constants";
+import type { PageCloneJobData } from "@api/page-clones/page-clone.processor";
 
-export interface JobStatus {
+export interface PageCloneJobStatus {
   id: string;
   state: string;
   progress: unknown;
@@ -13,21 +13,21 @@ export interface JobStatus {
 }
 
 @Injectable()
-export class JobsService {
-  constructor(@InjectQueue(CAPTURE_QUEUE) private readonly queue: Queue<CaptureJobData>) {}
+export class PageCloneService {
+  constructor(@InjectQueue(PAGE_CLONE_QUEUE) private readonly queue: Queue<PageCloneJobData>) {}
 
-  async enqueue(url: string): Promise<{ jobId: string }> {
+  async enqueue(url: string): Promise<{ id: string }> {
     const job = await this.queue.add(
-      "capture",
+      "page-clone",
       { url },
       { attempts: 1, removeOnComplete: 50, removeOnFail: 50 }
     );
-    return { jobId: String(job.id) };
+    return { id: String(job.id) };
   }
 
-  async status(id: string): Promise<JobStatus> {
+  async jobStatus(id: string): Promise<PageCloneJobStatus> {
     const job = await this.queue.getJob(id);
-    if (!job) throw new NotFoundException(`job ${id} not found`);
+    if (!job) throw new NotFoundException(`page clone job ${id} not found`);
     return {
       id,
       state: await job.getState(),

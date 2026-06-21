@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildProductJsonUrl, parseProductData } from "@api/cloner/extraction/product.extractor";
+import { buildProductJsonUrl, parseProductData } from "@api/cloner/extractors/product.extractor";
 
 describe("buildProductJsonUrl", () => {
   it("appends .json to a clean product URL", () => {

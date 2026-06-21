@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractTypography } from "@api/cloner/extraction/typography.extractor";
+import { extractTypography } from "@api/cloner/extractors/typography.extractor";
 import type { NodeTree } from "@api/cloner/models/node-tree.model";
 
 const makeTree = (css: string): NodeTree => ({

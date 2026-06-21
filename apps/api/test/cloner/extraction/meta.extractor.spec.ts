@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractMeta } from "@api/cloner/extraction/meta.extractor";
+import { extractMeta } from "@api/cloner/extractors/meta.extractor";
 
 const SAMPLE_HEAD = `
 <title>Crystal Hair Eraser &amp; Skin Smoother | Bleame</title>
