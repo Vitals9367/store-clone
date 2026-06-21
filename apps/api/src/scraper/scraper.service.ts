@@ -1,19 +1,67 @@
 import { Injectable } from "@nestjs/common";
-import { CaptureService } from "@api/scraper/capture/capture.service";
-import { ExtractionService } from "@api/scraper/extractors/extraction.service";
+import { BrowserSession } from "@api/scraper/capture/browser.session";
+import { DomWalker } from "@api/scraper/capture/dom.walker";
+import { StylesheetService } from "@api/scraper/capture/stylesheet.service";
+import { ProductExtractor } from "@api/scraper/extractors/product.extractor";
+import { ColorExtractor } from "@api/scraper/extractors/color.extractor";
+import { TypographyExtractor } from "@api/scraper/extractors/typography.extractor";
+import { MetaExtractor } from "@api/scraper/extractors/meta.extractor";
+import { slugFor } from "@api/common/utils/slug.util";
 import type { StoreExtract } from "@api/scraper/models/store-extract.model";
 import type { IScraper } from "@api/scraper/interfaces/scraper.interface";
 
 @Injectable()
-
 export class ScraperService implements IScraper {
   constructor(
-    private readonly capture: CaptureService,
-    private readonly extraction: ExtractionService
+    private readonly browser: BrowserSession,
+    private readonly walker: DomWalker,
+    private readonly stylesheets: StylesheetService,
+    private readonly productExtractor: ProductExtractor,
+    private readonly colorExtractor: ColorExtractor,
+    private readonly typographyExtractor: TypographyExtractor,
+    private readonly metaExtractor: MetaExtractor,
   ) {}
 
   async scrape(url: string): Promise<StoreExtract> {
-    const nodeTree = await this.capture.capture(url);
-    return this.extraction.extract(url, nodeTree);
+    const slug = slugFor(url);
+    const { browser, page } = await this.browser.open(url);
+
+    try {
+      const raw = await this.walker.walk(page);
+      const cssBundle = await this.stylesheets.assemble(raw);
+
+      const nodeTree = {
+        version: "2.0" as const,
+        source: url,
+        slug,
+        capturedAt: new Date().toISOString(),
+        viewport: { width: 1440, height: 900 },
+        root: raw.root,
+        nodes: raw.nodes,
+        cssBundle,
+        headHtml: raw.headHtml,
+      };
+
+      const headHtml = nodeTree.headHtml ?? "";
+      const [product, colors, typography, meta] = await Promise.all([
+        this.productExtractor.extract(url),
+        Promise.resolve(this.colorExtractor.extract(nodeTree)),
+        Promise.resolve(this.typographyExtractor.extract(nodeTree)),
+        Promise.resolve(this.metaExtractor.extract(headHtml)),
+      ]);
+
+      return {
+        source: url,
+        slug,
+        capturedAt: new Date().toISOString(),
+        product,
+        nodeTree,
+        colors,
+        typography,
+        meta,
+      };
+    } finally {
+      await browser.close();
+    }
   }
 }

@@ -1,4 +1,4 @@
-import type { PageCloneEntity, PageCloneStatus } from "@api/page-clone-jobs/page-clone.entity";
+import type { PageCloneEntity, PageCloneStatus } from "@api/page-clones/page-clone.entity";
 import type { StoreExtract } from "@api/scraper/models/store-extract.model";
 
 export interface IPageCloneRepository {

@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { PageCloneEntity, type PageCloneStatus } from "@api/page-clone-jobs/page-clone.entity";
+import { PageCloneEntity, type PageCloneStatus } from "@api/page-clones/page-clone.entity";
 import type { StoreExtract } from "@api/scraper/models/store-extract.model";
-import type { IPageCloneRepository } from "@api/page-clone-jobs/interfaces/page-clone-repository.interface";
+import type { IPageCloneRepository } from "@api/page-clones/interfaces/page-clone-repository.interface";
 
 @Injectable()
 export class PageCloneRepository implements IPageCloneRepository {
