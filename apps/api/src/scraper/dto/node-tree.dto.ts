@@ -6,9 +6,10 @@ export interface NodeTree {
   capturedAt: string;
   root: NodeId;
   nodes: Record<NodeId, ElementOrTextNode>;
-  /** Concatenated, URL-rewritten stylesheets in document order. */
   cssBundle: string;
   headHtml?: string;
+  inlineScripts: string[];
+  scriptUrls: string[];
 }
 
 export interface ElementOrTextNode {

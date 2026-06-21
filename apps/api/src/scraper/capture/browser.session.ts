@@ -11,6 +11,7 @@ export interface NetworkLog {
   productJsonUrl: string | null;
   fontUrls: string[];
   imageUrls: string[];
+  scriptUrls: string[];
 }
 
 export interface OpenedPage {
@@ -29,6 +30,7 @@ export class BrowserSession implements IBrowserSession {
       productJsonUrl: null,
       fontUrls: [],
       imageUrls: [],
+      scriptUrls: [],
     };
 
     page.on("response", (response) => {
@@ -47,6 +49,11 @@ export class BrowserSession implements IBrowserSession {
 
       if (ct.startsWith("image/") && !ct.includes("svg")) {
         if (!networkLog.imageUrls.includes(resUrl)) networkLog.imageUrls.push(resUrl);
+        return;
+      }
+
+      if (ct.includes("javascript") || resUrl.endsWith(".js")) {
+        if (!networkLog.scriptUrls.includes(resUrl)) networkLog.scriptUrls.push(resUrl);
       }
     });
 

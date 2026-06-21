@@ -6,4 +6,5 @@ export interface DomCapture {
   inlineCss: string[];
   crossOriginHrefs: { index: number; href: string }[];
   headHtml: string;
+  inlineScripts: string[];
 }

@@ -35,6 +35,13 @@ export class LiquidRenderer implements ILiquidRenderer {
 
     const sectionHtml = await this.engine.parseAndRender(liquid, { product: productCtx });
 
+    const externalScripts = (doc.scriptUrls ?? [])
+      .map((u) => `<script src="${u}"></script>`)
+      .join("\n");
+    const inlineScripts = (doc.inlineScripts ?? [])
+      .map((s) => `<script>${s}</script>`)
+      .join("\n");
+
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,6 +54,8 @@ ${css}
 </head>
 <body>
 ${sectionHtml}
+${externalScripts}
+${inlineScripts}
 </body>
 </html>`;
   }

@@ -17,6 +17,7 @@ export class DomWalker implements IDomWalker {
 
 function inPageWalk(): DomCapture {
   const nodes: Record<string, ElementOrTextNode> = {};
+  const inlineScripts: string[] = [];
   let counter = 0;
   const nextId = () => `n${counter++}`;
 
@@ -38,7 +39,15 @@ function inPageWalk(): DomCapture {
 
     const el = domNode as Element;
     const tag = el.tagName.toLowerCase();
-    if (tag === "script" || tag === "noscript" || tag === "template") return null;
+    if (tag === "noscript" || tag === "template") return null;
+    if (tag === "script") {
+      // Collect inline scripts (no src); external scripts captured via network intercept
+      if (!el.hasAttribute("src")) {
+        const content = el.textContent?.trim();
+        if (content) (inlineScripts as string[]).push(content);
+      }
+      return null;
+    }
 
     const cs = getComputedStyle(el);
     if (cs.display === "none") return null;
@@ -87,5 +96,5 @@ function inPageWalk(): DomCapture {
 
   const headHtml = document.head?.outerHTML ?? "";
 
-  return { root, nodes, inlineCss, crossOriginHrefs, headHtml };
+  return { root, nodes, inlineCss, crossOriginHrefs, headHtml, inlineScripts };
 }

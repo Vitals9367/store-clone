@@ -29,6 +29,9 @@ export class ScraperService implements IScraper {
     const { browser, page, networkLog } = await this.browser.open(url);
 
     try {
+      // Second dismiss — catches popups that re-render after hydration
+      await BrowserSession.dismissPopups(page);
+
       const raw = await this.walker.walk(page);
       const cssBundle = await this.stylesheets.assemble(raw);
 
@@ -40,6 +43,8 @@ export class ScraperService implements IScraper {
         nodes: raw.nodes,
         cssBundle,
         headHtml: raw.headHtml,
+        inlineScripts: raw.inlineScripts,
+        scriptUrls: networkLog.scriptUrls,
       };
 
       const [product, colors, typography, meta] = await Promise.all([
