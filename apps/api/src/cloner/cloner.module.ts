@@ -12,6 +12,9 @@ import { LiquidConverter } from "./services/LiquidConverter";
 import { VerifyService } from "./services/VerifyService";
 import { CaptureFacade } from "./capture/capture.facade";
 import { ProductExtractor } from "./extraction/product.extractor";
+import { ColorExtractor } from "./extraction/color.extractor";
+import { TypographyExtractor } from "./extraction/typography.extractor";
+import { MetaExtractor } from "./extraction/meta.extractor";
 import { ExtractionFacade } from "./extraction/extraction.facade";
 import { ClonerService } from "./cloner.service";
 
@@ -29,6 +32,9 @@ const SERVICES = [
   VerifyService,
   CaptureFacade,
   ProductExtractor,
+  ColorExtractor,
+  TypographyExtractor,
+  MetaExtractor,
   ExtractionFacade,
   ClonerService,
 ];
