@@ -19,6 +19,8 @@ export interface StoreExtract {
   colors: ColorToken[];
   typography: Typography;
   meta: PageMeta;
+  fontUrls: string[];
+  imageUrls: string[];
 }
 
 /**

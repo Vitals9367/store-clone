@@ -4,7 +4,6 @@ export interface NodeTree {
   version: string;
   source: string;
   capturedAt: string;
-  viewport: { width: number; height: number };
   root: NodeId;
   nodes: Record<NodeId, ElementOrTextNode>;
   /** Concatenated, URL-rewritten stylesheets in document order. */

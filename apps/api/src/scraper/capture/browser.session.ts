@@ -7,9 +7,16 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
+export interface NetworkLog {
+  productJsonUrl: string | null;
+  fontUrls: string[];
+  imageUrls: string[];
+}
+
 export interface OpenedPage {
   browser: Browser;
   page: Page;
+  networkLog: NetworkLog;
 }
 
 @Injectable()
@@ -18,16 +25,40 @@ export class BrowserSession implements IBrowserSession {
     const browser = await chromium.launch();
     const page = await browser.newPage({ viewport: VIEWPORT, userAgent: UA });
 
+    const networkLog: NetworkLog = {
+      productJsonUrl: null,
+      fontUrls: [],
+      imageUrls: [],
+    };
+
+    page.on("response", (response) => {
+      const resUrl = response.url();
+      const ct = response.headers()["content-type"] ?? "";
+
+      if (/\/products\/[^/?#]+\.json/.test(resUrl)) {
+        networkLog.productJsonUrl = resUrl;
+        return;
+      }
+
+      if (/\.(woff2?|ttf|otf|eot)(\?|$)/i.test(resUrl) || ct.includes("font")) {
+        if (!networkLog.fontUrls.includes(resUrl)) networkLog.fontUrls.push(resUrl);
+        return;
+      }
+
+      if (ct.startsWith("image/") && !ct.includes("svg")) {
+        if (!networkLog.imageUrls.includes(resUrl)) networkLog.imageUrls.push(resUrl);
+      }
+    });
+
     await page.goto(url, { waitUntil: "load", timeout: 60_000 });
     await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => {});
 
     await BrowserSession.dismissPopups(page);
     await BrowserSession.hydrate(page);
 
-    return { browser, page };
+    return { browser, page, networkLog };
   }
 
-  // Press Escape then strip any full-viewport fixed overlays + restore scroll.
   static async dismissPopups(page: Page): Promise<void> {
     await page.keyboard.press("Escape").catch(() => {});
     await page.waitForTimeout(300);
@@ -46,7 +77,6 @@ export class BrowserSession implements IBrowserSession {
     });
   }
 
-  // Scroll to trigger lazy content, force lazy images, reveal entrance animations.
   static async hydrate(page: Page): Promise<void> {
     await page.evaluate(async () => {
       const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -65,7 +95,6 @@ export class BrowserSession implements IBrowserSession {
         if (dss) img.srcset = dss;
       });
 
-      // GemPages/Shogun leave sections at opacity:0 until reveal JS fires.
       document.querySelectorAll<HTMLElement>("*").forEach((el) => {
         const cs = getComputedStyle(el);
         const hidden = parseFloat(cs.opacity) < 1;

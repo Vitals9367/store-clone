@@ -26,7 +26,7 @@ export class ScraperService implements IScraper {
   async scrape(url: string): Promise<StoreExtract> {
     const slug = slugFor(url);
 
-    const { browser, page } = await this.browser.open(url);
+    const { browser, page, networkLog } = await this.browser.open(url);
 
     try {
       const raw = await this.walker.walk(page);
@@ -36,20 +36,19 @@ export class ScraperService implements IScraper {
         version: "2.0" as const,
         source: url,
         capturedAt: new Date().toISOString(),
-        viewport: { width: 1440, height: 900 },
         root: raw.root,
         nodes: raw.nodes,
         cssBundle,
         headHtml: raw.headHtml,
       };
 
-      const headHtml = nodeTree.headHtml ?? "";
-
       const [product, colors, typography, meta] = await Promise.all([
-        this.productExtractor.extract(url),
+        networkLog.productJsonUrl
+          ? this.productExtractor.extract(networkLog.productJsonUrl)
+          : Promise.resolve(null),
         Promise.resolve(this.colorExtractor.extract(nodeTree)),
         Promise.resolve(this.typographyExtractor.extract(nodeTree)),
-        Promise.resolve(this.metaExtractor.extract(headHtml)),
+        Promise.resolve(this.metaExtractor.extract(nodeTree.headHtml ?? "")),
       ]);
 
       return {
@@ -61,6 +60,8 @@ export class ScraperService implements IScraper {
         colors,
         typography,
         meta,
+        fontUrls: networkLog.fontUrls,
+        imageUrls: networkLog.imageUrls,
       };
     } finally {
       await browser.close();

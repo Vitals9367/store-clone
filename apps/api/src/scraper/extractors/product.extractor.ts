@@ -7,10 +7,9 @@ const UA =
 
 @Injectable()
 export class ProductExtractor {
-  async extract(productPageUrl: string): Promise<ProductData | null> {
-    const jsonUrl = buildProductJsonUrl(productPageUrl);
+  async extract(productJsonUrl: string): Promise<ProductData | null> {
     try {
-      const res = await fetch(jsonUrl, { headers: { "User-Agent": UA } });
+      const res = await fetch(productJsonUrl, { headers: { "User-Agent": UA } });
       if (!res.ok) return null;
       const raw = (await res.json()) as { product?: Record<string, unknown> };
       const p = raw.product;
@@ -22,12 +21,7 @@ export class ProductExtractor {
   }
 }
 
-export function buildProductJsonUrl(productPageUrl: string): string {
-  const handle = productPageUrl.split("?")[0]!.replace(/\/+$/, "");
-  return handle + ".json";
-}
-
-export function parseProductData(p: Record<string, unknown>): ProductData {
+function parseProductData(p: Record<string, unknown>): ProductData {
   const variants = (p["variants"] as { price?: string }[]) ?? [];
   const images = ((p["images"] as { src?: string }[]) ?? [])
     .map((i) => i.src)
