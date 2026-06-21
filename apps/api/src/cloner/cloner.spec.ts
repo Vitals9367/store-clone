@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { HtmlRenderer } from "./services/HtmlRenderer";
 import { LiquidConverter } from "./services/LiquidConverter";
+import { LiquidRenderer } from "./services/LiquidRenderer";
 import { ClonerPaths } from "./cloner-paths.service";
 import type { PageDocument } from "./models/PageDocument";
 
@@ -15,16 +15,6 @@ beforeAll(() => {
   doc = JSON.parse(readFileSync(fixture, "utf8"));
 });
 
-describe("HtmlRenderer", () => {
-  it("renders self-contained preview HTML from the node tree", () => {
-    const html = new HtmlRenderer(paths).render(doc);
-    expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
-    expect(html).toContain('id="clone-theme"');
-    expect(html).toContain("data-widget");
-    expect(html.toLowerCase()).toContain("bleame");
-  });
-});
-
 describe("LiquidConverter", () => {
   it("emits a section with schema, linked css, and product bindings", () => {
     const { liquid, css, template } = new LiquidConverter(paths).convert(doc);
@@ -33,5 +23,17 @@ describe("LiquidConverter", () => {
     if (doc.product) expect(liquid).toContain("{{ product.");
     expect(css.length).toBeGreaterThan(1000);
     expect(JSON.parse(template).sections.main.type).toBe(doc.slug);
+  });
+});
+
+describe("LiquidRenderer", () => {
+  it("renders a self-contained preview HTML from the node tree", async () => {
+    const converter = new LiquidConverter(paths);
+    const renderer = new LiquidRenderer(converter);
+    const html = await renderer.render(doc);
+    expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
+    expect(html).toContain("<title>Bleame Crystal Hair Eraser</title>");
+    expect(html.toLowerCase()).toContain("bleame");
+    expect(html).toContain("<style>");
   });
 });

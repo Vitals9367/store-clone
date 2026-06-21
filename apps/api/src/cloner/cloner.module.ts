@@ -7,9 +7,8 @@ import { AssetService } from "./services/AssetService";
 import { WidgetDetector } from "./services/WidgetDetector";
 import { ProductBinder } from "./services/ProductBinder";
 import { CaptureService } from "./services/CaptureService";
-import { HtmlRenderer } from "./services/HtmlRenderer";
 import { LiquidConverter } from "./services/LiquidConverter";
-import { VerifyService } from "./services/VerifyService";
+import { LiquidRenderer } from "./services/LiquidRenderer";
 import { CaptureFacade } from "./capture/capture.facade";
 import { ProductExtractor } from "./extraction/product.extractor";
 import { ExtractionFacade } from "./extraction/extraction.facade";
@@ -24,9 +23,8 @@ const SERVICES = [
   WidgetDetector,
   ProductBinder,
   CaptureService,
-  HtmlRenderer,
   LiquidConverter,
-  VerifyService,
+  LiquidRenderer,
   CaptureFacade,
   ProductExtractor,
   ExtractionFacade,
