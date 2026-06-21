@@ -8,7 +8,7 @@ import type { StoreExtract } from "@api/cloner/models/store-extract.model";
 import { slugFor } from "@api/common/utils/slug.util";
 
 @Injectable()
-export class ExtractionFacade {
+export class ExtractionService {
   constructor(
     private readonly productExtractor: ProductExtractor,
     private readonly colorExtractor: ColorExtractor,

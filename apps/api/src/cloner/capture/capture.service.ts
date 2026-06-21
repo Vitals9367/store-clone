@@ -6,7 +6,7 @@ import { StylesheetService } from "@api/cloner/capture/stylesheet.service";
 import { slugFor } from "@api/common/utils/slug.util";
 
 @Injectable()
-export class CaptureFacade {
+export class CaptureService {
   constructor(
     private readonly browser: BrowserSession,
     private readonly walker: DomWalker,
