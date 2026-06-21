@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { PageCloneEntity, type PageCloneStatus } from "@api/page-clones/page-clone.entity";
-import type { StoreExtract } from "@api/cloner/models/store-extract.model";
+import type { StoreExtract } from "@api/scraper/models/store-extract.model";
 
 @Injectable()
 export class PageCloneRepository {

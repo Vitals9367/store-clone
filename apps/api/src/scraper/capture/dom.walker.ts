@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { Page } from "playwright";
-import type { ElementOrTextNode, NodeId } from "@api/cloner/models/node-tree.model";
-import type { DomCapture } from "@api/cloner/capture/dom-capture.model";
+import type { ElementOrTextNode, NodeId } from "@api/scraper/models/node-tree.model";
+import type { DomCapture } from "@api/scraper/capture/dom-capture.model";
 
 /**
  * Walks the live DOM into a flat node tree. The walk itself runs in the BROWSER

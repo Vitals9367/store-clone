@@ -1,4 +1,4 @@
-import type { NodeTree } from "@api/cloner/models/node-tree.model";
+import type { NodeTree } from "@api/scraper/models/node-tree.model";
 
 /** Shopify product data fetched from the product.json endpoint. */
 export interface ProductData {

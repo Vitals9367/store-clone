@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { Liquid } from "liquidjs";
-import type { NodeTree } from "@api/cloner/models/node-tree.model";
-import type { ProductData } from "@api/cloner/models/store-extract.model";
-import { LiquidConverter } from "@api/cloner/preview/liquid.converter";
+import type { NodeTree } from "@api/scraper/models/node-tree.model";
+import type { ProductData } from "@api/scraper/models/store-extract.model";
+import { LiquidConverter } from "@api/renderer/liquid.converter";
 
 @Injectable()
 export class LiquidRenderer {

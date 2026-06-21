@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common";
-import { ProductExtractor } from "@api/cloner/extractors/product.extractor";
-import { ColorExtractor } from "@api/cloner/extractors/color.extractor";
-import { TypographyExtractor } from "@api/cloner/extractors/typography.extractor";
-import { MetaExtractor } from "@api/cloner/extractors/meta.extractor";
-import type { NodeTree } from "@api/cloner/models/node-tree.model";
-import type { StoreExtract } from "@api/cloner/models/store-extract.model";
+import { ProductExtractor } from "@api/scraper/extractors/product.extractor";
+import { ColorExtractor } from "@api/scraper/extractors/color.extractor";
+import { TypographyExtractor } from "@api/scraper/extractors/typography.extractor";
+import { MetaExtractor } from "@api/scraper/extractors/meta.extractor";
+import type { NodeTree } from "@api/scraper/models/node-tree.model";
+import type { StoreExtract } from "@api/scraper/models/store-extract.model";
 import { slugFor } from "@api/common/utils/slug.util";
 
 @Injectable()

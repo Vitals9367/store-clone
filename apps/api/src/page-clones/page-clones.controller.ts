@@ -13,7 +13,7 @@ import {
 import { Observable, interval, from, switchMap, map, takeWhile, distinctUntilChanged } from "rxjs";
 import { PageCloneService } from "@api/page-clones/page-clone.service";
 import { PageCloneRepository } from "@api/page-clones/page-clone.repository";
-import { LiquidConverter } from "@api/cloner/preview/liquid.converter";
+import { LiquidConverter } from "@api/renderer/liquid.converter";
 import { CreatePageCloneDto } from "@api/page-clones/dto/create-page-clone.dto";
 
 const TERMINAL_STATES = new Set(["completed", "failed"]);

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { LiquidConverter } from "@api/cloner/preview/liquid.converter";
-import type { NodeTree } from "@api/cloner/models/node-tree.model";
+import { LiquidConverter } from "@api/renderer/liquid.converter";
+import type { NodeTree } from "@api/scraper/models/node-tree.model";
 
 const doc: NodeTree = {
   version: "2.0",

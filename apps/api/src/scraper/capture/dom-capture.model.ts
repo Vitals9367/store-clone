@@ -1,4 +1,4 @@
-import type { ElementOrTextNode, NodeId } from "@api/cloner/models/node-tree.model";
+import type { ElementOrTextNode, NodeId } from "@api/scraper/models/node-tree.model";
 
 export interface DomCapture {
   root: NodeId;

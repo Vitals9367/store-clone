@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { DomCapture } from "@api/cloner/capture/dom-capture.model";
-import { UA } from "@api/cloner/capture/http";
+import type { DomCapture } from "@api/scraper/capture/dom-capture.model";
+import { UA } from "@api/scraper/capture/http";
 
 /**
  * Assembles one CSS bundle in document order. Same-origin/inline rules come

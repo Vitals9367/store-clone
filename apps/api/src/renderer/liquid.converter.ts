@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import type { NodeTree, ElementOrTextNode } from "@api/cloner/models/node-tree.model";
-import { VOID_TAGS, attrsToString, escapeHtmlText } from "@api/cloner/preview/markup";
-import { NodeTreeWalker } from "@api/cloner/preview/node-tree.walker";
+import type { NodeTree, ElementOrTextNode } from "@api/scraper/models/node-tree.model";
+import { VOID_TAGS, attrsToString, escapeHtmlText } from "@api/renderer/markup";
+import { NodeTreeWalker } from "@api/renderer/node-tree.walker";
 
 // Walks a node tree into Liquid markup, emitting captured URLs verbatim.
 class LiquidNodeWalker extends NodeTreeWalker<string> {

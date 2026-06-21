@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { LiquidConverter } from "@api/cloner/preview/liquid.converter";
-import { LiquidRenderer } from "@api/cloner/preview/liquid.renderer";
-import type { NodeTree } from "@api/cloner/models/node-tree.model";
+import { LiquidConverter } from "@api/renderer/liquid.converter";
+import { LiquidRenderer } from "@api/renderer/liquid.renderer";
+import type { NodeTree } from "@api/scraper/models/node-tree.model";
 
 const fixture = join(__dirname, "../fixtures/bleame-crystal-hair-eraser.json");
 

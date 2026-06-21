@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
-import type { NodeTree } from "@api/cloner/models/node-tree.model";
-import { BrowserSession } from "@api/cloner/capture/browser.session";
-import { DomWalker } from "@api/cloner/capture/dom.walker";
-import { StylesheetService } from "@api/cloner/capture/stylesheet.service";
+import type { NodeTree } from "@api/scraper/models/node-tree.model";
+import { BrowserSession } from "@api/scraper/capture/browser.session";
+import { DomWalker } from "@api/scraper/capture/dom.walker";
+import { StylesheetService } from "@api/scraper/capture/stylesheet.service";
 import { slugFor } from "@api/common/utils/slug.util";
 
 @Injectable()

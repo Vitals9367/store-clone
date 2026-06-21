@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractColors } from "@api/cloner/extractors/color.extractor";
+import { extractColors } from "@api/scraper/extractors/color.extractor";
 
 describe("extractColors", () => {
   it("returns empty array for empty CSS", () => {

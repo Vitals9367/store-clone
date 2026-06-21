@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { PageMeta } from "@api/cloner/models/store-extract.model";
+import type { PageMeta } from "@api/scraper/models/store-extract.model";
 
 /**
  * Extracts page metadata from raw `<head>` HTML captured alongside the body NodeTree.
