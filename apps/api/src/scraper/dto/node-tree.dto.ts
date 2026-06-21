@@ -3,7 +3,6 @@ export type NodeId = string;
 export interface NodeTree {
   version: string;
   source: string;
-  slug: string;
   capturedAt: string;
   viewport: { width: number; height: number };
   root: NodeId;

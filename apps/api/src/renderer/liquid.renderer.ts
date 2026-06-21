@@ -4,6 +4,7 @@ import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
 import type { ProductData } from "@api/scraper/dto/store-extract.dto";
 import { LiquidConverter } from "@api/renderer/liquid.converter";
 import type { ILiquidRenderer } from "@api/renderer/interfaces/liquid-renderer.interface";
+import { slugFor } from "@api/common/utils/slug.util";
 
 @Injectable()
 export class LiquidRenderer implements ILiquidRenderer {
@@ -39,7 +40,7 @@ export class LiquidRenderer implements ILiquidRenderer {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(product?.title ?? doc.slug)}</title>
+<title>${escapeHtml(product?.title ?? slugFor(doc.source))}</title>
 <style>
 ${css}
 </style>

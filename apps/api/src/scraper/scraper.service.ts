@@ -9,6 +9,7 @@ import { MetaExtractor } from "@api/scraper/extractors/meta.extractor";
 import { slugFor } from "@api/common/utils/slug.util";
 import type { StoreExtract } from "@api/scraper/dto/store-extract.dto";
 import type { IScraper } from "@api/scraper/interfaces/scraper.interface";
+import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
 
 @Injectable()
 export class ScraperService implements IScraper {
@@ -31,10 +32,9 @@ export class ScraperService implements IScraper {
       const raw = await this.walker.walk(page);
       const cssBundle = await this.stylesheets.assemble(raw);
 
-      const nodeTree = {
+      const nodeTree: NodeTree = {
         version: "2.0" as const,
         source: url,
-        slug,
         capturedAt: new Date().toISOString(),
         viewport: { width: 1440, height: 900 },
         root: raw.root,
@@ -44,7 +44,7 @@ export class ScraperService implements IScraper {
       };
 
       const headHtml = nodeTree.headHtml ?? "";
-      
+
       const [product, colors, typography, meta] = await Promise.all([
         this.productExtractor.extract(url),
         Promise.resolve(this.colorExtractor.extract(nodeTree)),

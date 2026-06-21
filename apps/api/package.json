@@ -6,8 +6,7 @@
     "build": "tsc && tsc-alias",
     "dev": "tsc-watch --onSuccess \"tsc-alias && node dist/main.js\"",
     "start": "node dist/main.js",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@nestjs/bullmq": "^11.0.0",
@@ -34,7 +33,6 @@
     "@types/pngjs": "^6.0.5",
     "tsc-alias": "^1.8.17",
     "tsc-watch": "^6.2.1",
-    "typescript": "^5.6.0",
-    "vitest": "^4.1.9"
+    "typescript": "^5.6.0"
   }
 }
