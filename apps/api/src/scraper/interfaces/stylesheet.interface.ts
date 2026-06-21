@@ -1,4 +1,4 @@
-import type { DomCapture } from "@api/scraper/capture/dom-capture.model";
+import type { DomCapture } from "@api/scraper/dto/dom-capture.dto";
 
 export interface IStylesheet {
   assemble(raw: DomCapture): Promise<string>;

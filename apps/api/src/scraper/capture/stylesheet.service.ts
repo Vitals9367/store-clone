@@ -1,7 +1,10 @@
 import { Injectable } from "@nestjs/common";
-import type { DomCapture } from "@api/scraper/capture/dom-capture.model";
-import { UA } from "@api/scraper/capture/http";
+import type { DomCapture } from "@api/scraper/dto/dom-capture.dto";
 import type { IStylesheet } from "@api/scraper/interfaces/stylesheet.interface";
+
+const UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
+  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
 /**
  * Assembles one CSS bundle in document order. Same-origin/inline rules come

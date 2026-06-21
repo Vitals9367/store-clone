@@ -1,6 +1,9 @@
 import { Injectable } from "@nestjs/common";
 import type { ProductData } from "@api/scraper/dto/store-extract.dto";
-import { UA } from "@api/scraper/capture/http";
+
+const UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
+  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
 @Injectable()
 export class ProductExtractor {
