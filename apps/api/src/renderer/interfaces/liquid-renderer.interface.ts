@@ -1,5 +1,5 @@
-import type { NodeTree } from "@api/scraper/models/node-tree.model";
-import type { ProductData } from "@api/scraper/models/store-extract.model";
+import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
+import type { ProductData } from "@api/scraper/dto/store-extract.dto";
 
 export interface ILiquidRenderer {
   render(doc: NodeTree, product?: ProductData | null): Promise<string>;

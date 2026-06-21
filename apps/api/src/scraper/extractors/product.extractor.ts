@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { ProductData } from "@api/scraper/models/store-extract.model";
+import type { ProductData } from "@api/scraper/dto/store-extract.dto";
 import { UA } from "@api/scraper/capture/http";
 
 @Injectable()

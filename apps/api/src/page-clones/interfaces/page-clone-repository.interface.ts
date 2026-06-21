@@ -1,5 +1,5 @@
 import type { PageCloneEntity, PageCloneStatus } from "@api/page-clones/page-clone.entity";
-import type { StoreExtract } from "@api/scraper/models/store-extract.model";
+import type { StoreExtract } from "@api/scraper/dto/store-extract.dto";
 
 export interface IPageCloneRepository {
   save(extract: StoreExtract, status?: PageCloneStatus, previewHtml?: string | null): Promise<PageCloneEntity>;

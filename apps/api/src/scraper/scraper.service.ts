@@ -7,7 +7,7 @@ import { ColorExtractor } from "@api/scraper/extractors/color.extractor";
 import { TypographyExtractor } from "@api/scraper/extractors/typography.extractor";
 import { MetaExtractor } from "@api/scraper/extractors/meta.extractor";
 import { slugFor } from "@api/common/utils/slug.util";
-import type { StoreExtract } from "@api/scraper/models/store-extract.model";
+import type { StoreExtract } from "@api/scraper/dto/store-extract.dto";
 import type { IScraper } from "@api/scraper/interfaces/scraper.interface";
 
 @Injectable()
@@ -24,6 +24,7 @@ export class ScraperService implements IScraper {
 
   async scrape(url: string): Promise<StoreExtract> {
     const slug = slugFor(url);
+
     const { browser, page } = await this.browser.open(url);
 
     try {
@@ -43,6 +44,7 @@ export class ScraperService implements IScraper {
       };
 
       const headHtml = nodeTree.headHtml ?? "";
+      
       const [product, colors, typography, meta] = await Promise.all([
         this.productExtractor.extract(url),
         Promise.resolve(this.colorExtractor.extract(nodeTree)),

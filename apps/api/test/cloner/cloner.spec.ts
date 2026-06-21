@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { LiquidConverter } from "@api/renderer/liquid.converter";
 import { LiquidRenderer } from "@api/renderer/liquid.renderer";
-import type { NodeTree } from "@api/scraper/models/node-tree.model";
+import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
 
 const fixture = join(__dirname, "../fixtures/bleame-crystal-hair-eraser.json");
 

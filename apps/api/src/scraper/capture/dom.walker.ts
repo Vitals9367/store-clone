@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { Page } from "playwright";
-import type { ElementOrTextNode, NodeId } from "@api/scraper/models/node-tree.model";
+import type { ElementOrTextNode, NodeId } from "@api/scraper/dto/node-tree.dto";
 import type { DomCapture } from "@api/scraper/capture/dom-capture.model";
 import type { IDomWalker } from "@api/scraper/interfaces/dom-walker.interface";
 

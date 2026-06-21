@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { ColorToken } from "@api/scraper/models/store-extract.model";
-import type { NodeTree } from "@api/scraper/models/node-tree.model";
+import type { ColorToken } from "@api/scraper/dto/store-extract.dto";
+import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
 
 /**
  * Extracts a clean color palette from CSS custom properties defined in `:root` blocks.

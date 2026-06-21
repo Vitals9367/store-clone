@@ -1,4 +1,4 @@
-import type { NodeTree, ElementOrTextNode } from "@api/scraper/models/node-tree.model";
+import type { NodeTree, ElementOrTextNode } from "@api/scraper/dto/node-tree.dto";
 
 /**
  * Visitor traversal over a flat NodeId-keyed Node Tree (Visitor pattern).

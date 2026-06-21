@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { extractColors } from "@api/scraper/extractors/color.extractor";
-import type { NodeTree } from "@api/scraper/models/node-tree.model";
+import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
 
 const FIXTURE = join(__dirname, "../../fixtures/bleame-crystal-hair-eraser.json");
 

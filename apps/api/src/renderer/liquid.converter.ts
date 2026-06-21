@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { NodeTree, ElementOrTextNode } from "@api/scraper/models/node-tree.model";
+import type { NodeTree, ElementOrTextNode } from "@api/scraper/dto/node-tree.dto";
 import { VOID_TAGS, attrsToString, escapeHtmlText } from "@api/renderer/markup";
 import { NodeTreeWalker } from "@api/renderer/node-tree.walker";
 import type { ILiquidConverter } from "@api/renderer/interfaces/liquid-converter.interface";

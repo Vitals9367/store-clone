@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { Typography } from "@api/scraper/models/store-extract.model";
-import type { NodeTree } from "@api/scraper/models/node-tree.model";
+import type { Typography } from "@api/scraper/dto/store-extract.dto";
+import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
 
 /**
  * Extracts typography configuration from the NodeTree's cssBundle.
