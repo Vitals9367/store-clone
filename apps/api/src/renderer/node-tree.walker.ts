@@ -1,27 +1,14 @@
-import type { NodeTree, ElementOrTextNode } from "@api/scraper/dto/node-tree.dto";
+import type { NodeTree, TreeNode } from "@api/scraper/dto/node-tree.dto";
 
-/**
- * Visitor traversal over a flat NodeId-keyed Node Tree (Visitor pattern).
- * Subclass and override visitElement / visitText / visitRaw.
- */
 export abstract class NodeTreeWalker<T> {
-  protected doc!: NodeTree;
+  protected abstract visitElement(node: TreeNode, children: T[]): T;
+  protected abstract visitText(node: TreeNode): T;
+  protected abstract visitRaw(node: TreeNode): T;
 
-  protected abstract visitElement(node: ElementOrTextNode, children: T[]): T;
-  protected abstract visitText(node: ElementOrTextNode): T;
-  protected abstract visitRaw(node: ElementOrTextNode): T;
-
-  walk(doc: NodeTree, nodeId: string): T {
-    this.doc = doc;
-    return this.walkNode(nodeId);
-  }
-
-  private walkNode(id: string): T {
-    const node = this.doc.nodes[id];
-    if (!node) return this.empty();
+  walk(doc: NodeTree, node: TreeNode = doc.root): T {
     if (node.kind === "text") return this.visitText(node);
-    if (node.rawHtml) return this.visitRaw(node);
-    const children = (node.children ?? []).map((c) => this.walkNode(c));
+    if (node.rawHtml !== undefined) return this.visitRaw(node);
+    const children = (node.children ?? []).map((c) => this.walk(doc, c));
     return this.visitElement(node, children);
   }
 

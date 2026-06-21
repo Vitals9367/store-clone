@@ -9,7 +9,8 @@ import { MetaExtractor } from "@api/scraper/extractors/meta.extractor";
 import { slugFor } from "@api/common/utils/slug.util";
 import type { StoreExtract } from "@api/scraper/dto/store-extract.dto";
 import type { IScraper } from "@api/scraper/interfaces/scraper.interface";
-import type { NodeTree } from "@api/scraper/dto/node-tree.dto";
+import type { NodeTree, TreeNode } from "@api/scraper/dto/node-tree.dto";
+import type { DomCapture } from "@api/scraper/dto/dom-capture.dto";
 
 @Injectable()
 export class ScraperService implements IScraper {
@@ -39,8 +40,7 @@ export class ScraperService implements IScraper {
         version: "2.0" as const,
         source: url,
         capturedAt: new Date().toISOString(),
-        root: raw.root,
-        nodes: raw.nodes,
+        root: buildTree(raw),
         cssBundle,
         headHtml: raw.headHtml,
         inlineScripts: raw.inlineScripts,
@@ -72,4 +72,20 @@ export class ScraperService implements IScraper {
       await browser.close();
     }
   }
+}
+
+function buildTree(capture: DomCapture): TreeNode {
+  function build(id: string): TreeNode {
+    const node = capture.nodes[id]!;
+    const base = { id: node.id, kind: node.kind } as TreeNode;
+    if (node.kind === "text") return { ...base, text: node.text };
+    return {
+      ...base,
+      tag: node.tag,
+      attributes: node.attributes,
+      rawHtml: node.rawHtml,
+      children: (node.children ?? []).map(build),
+    };
+  }
+  return build(capture.root);
 }

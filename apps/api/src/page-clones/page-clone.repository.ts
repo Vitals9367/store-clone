@@ -4,6 +4,7 @@ import { Repository } from "typeorm";
 import { PageCloneEntity, type PageCloneStatus } from "@api/page-clones/page-clone.entity";
 import type { StoreExtract } from "@api/scraper/dto/store-extract.dto";
 import type { IPageCloneRepository } from "@api/page-clones/interfaces/page-clone-repository.interface";
+import type { TreeNode } from "@api/scraper/dto/node-tree.dto";
 
 @Injectable()
 export class PageCloneRepository implements IPageCloneRepository {
@@ -17,7 +18,7 @@ export class PageCloneRepository implements IPageCloneRepository {
     status: PageCloneStatus = "ready",
     previewHtml?: string | null
   ): Promise<PageCloneEntity> {
-    const nodeCount = Object.keys(extract.nodeTree.nodes).length;
+    const nodeCount = countNodes(extract.nodeTree.root);
     const entity = this.repo.create({
       sourceUrl: extract.source,
       slug: extract.slug,
@@ -54,4 +55,8 @@ export class PageCloneRepository implements IPageCloneRepository {
   async updateStatus(id: string, status: PageCloneStatus): Promise<void> {
     await this.repo.update(id, { status });
   }
+}
+
+function countNodes(node: TreeNode): number {
+  return 1 + (node.children ?? []).reduce((sum, c) => sum + countNodes(c), 0);
 }
