@@ -8,7 +8,7 @@ import { RendererModule } from "@api/renderer/renderer.module";
 import { ScraperService } from "@api/scraper/scraper.service";
 import { LiquidRenderer } from "@api/renderer/liquid.renderer";
 import { LiquidConverter } from "@api/renderer/liquid.converter";
-import { downloadAssets, type DownloadedAsset } from "@api/common/asset-downloader";
+import { downloadAssets, assetFilename, type DownloadedAsset } from "@api/common/asset-downloader";
 import type { StoreExtract } from "@api/scraper/dto/store-extract.dto";
 
 @Module({ imports: [ScraperModule, RendererModule] })
@@ -16,7 +16,7 @@ class CliModule {}
 
 const USAGE = `
 Usage:
-  cli clone <url> [out-dir]   Scrape URL, download assets, write folder (default: output/<slug>)
+  cli clone <url> [out-dir]   Scrape URL, download all assets + JS, write folder
   cli render <folder>          Read folder, produce preview.html + section files
 `.trim();
 
@@ -40,18 +40,20 @@ async function main() {
       const outDir = outArg ?? join("output", extract.slug);
       const assetsDir = join(outDir, "assets");
 
-      process.stderr.write(`Downloading assets to ${assetsDir} ...\n`);
-      const allUrls = [...extract.fontUrls, ...extract.imageUrls];
+      const allUrls = [
+        ...extract.fontUrls,
+        ...extract.imageUrls,
+        ...extract.nodeTree.scriptUrls,
+      ];
+
+      process.stderr.write(`Downloading ${allUrls.length} assets (fonts + images + JS) ...\n`);
       const downloaded = await downloadAssets(allUrls, assetsDir);
+      process.stderr.write(`Downloaded ${downloaded.length}/${allUrls.length}\n`);
 
-      process.stderr.write(`Downloaded ${downloaded.length}/${allUrls.length} assets\n`);
-
-      // Store URL→filename map in extract so render can rewrite
       const serialisable = { ...extract, _assets: buildAssetMap(downloaded) };
 
       await mkdir(outDir, { recursive: true });
       await writeFile(join(outDir, "extract.json"), JSON.stringify(serialisable, null, 2));
-
       process.stderr.write(`Done → ${outDir}\n`);
 
     } else if (cmd === "render") {
@@ -60,11 +62,8 @@ async function main() {
       const data = JSON.parse(raw) as StoreExtract & { _assets?: Record<string, string> };
       const assetMap: Record<string, string> = data._assets ?? {};
 
-      // Rewrite remote URLs in cssBundle to local ./assets/<file>
-      let css = data.nodeTree.cssBundle;
-      for (const [url, filename] of Object.entries(assetMap)) {
-        css = css.replaceAll(url, `./assets/${filename}`);
-      }
+      // Rewrite CSS bundle URLs to local assets
+      const css = rewriteText(data.nodeTree.cssBundle, assetMap);
       const nodeTree = { ...data.nodeTree, cssBundle: css };
 
       const converter = app.get(LiquidConverter);
@@ -72,18 +71,15 @@ async function main() {
 
       const { liquid, css: sectionCss, template } = converter.convert(nodeTree);
 
-      // Rewrite asset URLs in section CSS too
-      let localSectionCss = sectionCss;
-      for (const [url, filename] of Object.entries(assetMap)) {
-        localSectionCss = localSectionCss.replaceAll(url, `./assets/${filename}`);
-      }
-
       const html = await renderer.render(nodeTree, data.product);
-      const htmlWithLocalAssets = rewriteHtml(html, assetMap);
 
-      await writeFile(join(folder, "preview.html"), htmlWithLocalAssets);
+      // Rewrite all URLs in HTML (src, srcset, href, script src)
+      const htmlLocal = rewriteHtml(html, assetMap);
+      const sectionCssLocal = rewriteText(sectionCss, assetMap);
+
+      await writeFile(join(folder, "preview.html"), htmlLocal);
       await writeFile(join(folder, "section.liquid"), liquid);
-      await writeFile(join(folder, "section.css"), localSectionCss);
+      await writeFile(join(folder, "section.css"), sectionCssLocal);
       await writeFile(join(folder, "template.json"), template);
 
       process.stderr.write(`Rendered → ${folder}/preview.html\n`);
@@ -105,11 +101,37 @@ function buildAssetMap(assets: DownloadedAsset[]): Record<string, string> {
   return map;
 }
 
-function rewriteHtml(html: string, assetMap: Record<string, string>): string {
-  let out = html;
+// Rewrite plain URL occurrences in any text (CSS, HTML)
+function rewriteText(text: string, assetMap: Record<string, string>): string {
+  let out = text;
   for (const [url, filename] of Object.entries(assetMap)) {
     out = out.replaceAll(url, `./assets/${filename}`);
   }
+  return out;
+}
+
+// Rewrite HTML — also handles srcset (comma-separated url+descriptor pairs)
+function rewriteHtml(html: string, assetMap: Record<string, string>): string {
+  // First rewrite srcset attributes specially
+  let out = html.replace(/srcset="([^"]+)"/g, (_, srcset: string) => {
+    const rewritten = srcset
+      .split(",")
+      .map((part) => {
+        const trimmed = part.trim();
+        const spaceIdx = trimmed.lastIndexOf(" ");
+        const [urlPart, descriptor] =
+          spaceIdx > 0
+            ? [trimmed.slice(0, spaceIdx), trimmed.slice(spaceIdx)]
+            : [trimmed, ""];
+        const local = assetMap[urlPart];
+        return local ? `./assets/${local}${descriptor}` : part;
+      })
+      .join(", ");
+    return `srcset="${rewritten}"`;
+  });
+
+  // Then plain URL replacement for src, href, script src, CSS url()
+  out = rewriteText(out, assetMap);
   return out;
 }
 
