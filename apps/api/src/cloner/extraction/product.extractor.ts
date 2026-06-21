@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { ProductData } from "@api/cloner/models/node-tree.model";
-import { UA } from "@api/cloner/services/http";
+import type { ProductData } from "@api/cloner/models/store-extract.model";
+import { UA } from "@api/cloner/capture/http";
 
 @Injectable()
 export class ProductExtractor {

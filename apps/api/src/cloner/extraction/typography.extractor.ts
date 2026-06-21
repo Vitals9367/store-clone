@@ -3,13 +3,13 @@ import type { Typography } from "@api/cloner/models/store-extract.model";
 import type { NodeTree } from "@api/cloner/models/node-tree.model";
 
 /**
- * Extracts typography configuration from the NodeTree's cssBundle and fonts list.
+ * Extracts typography configuration from the NodeTree's cssBundle.
  *
  * Reads CSS custom properties from `:root` blocks:
  *   --heading-font-family, --text-font-family, --base-font-size,
  *   --heading-font-weight, --text-font-weight, --text-font-bold-weight
  *
- * Web font references are derived from the NodeTree's `fonts` array.
+ * Web font references are derived from the cssBundle's @font-face declarations.
  */
 @Injectable()
 export class TypographyExtractor {
@@ -38,9 +38,7 @@ export function extractTypography(nodeTree: NodeTree): Typography {
   const bodyFamily = bodyStack[0] ?? null;
 
   // Collect unique web font family names from the @font-face declarations
-  const webFontRefs = [
-    ...new Set(nodeTree.fonts.map((f) => f.family).filter(Boolean)),
-  ];
+  const webFontRefs = extractFontFamiliesFromFontFaces(nodeTree.cssBundle);
 
   // Collect all distinct weights referenced
   const weights = [
@@ -64,6 +62,21 @@ export function extractTypography(nodeTree: NodeTree): Typography {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+/**
+ * Extract unique `font-family` values from every `@font-face` block in the CSS.
+ * Quotes are stripped; order of first appearance is preserved.
+ */
+export function extractFontFamiliesFromFontFaces(css: string): string[] {
+  const families = new Set<string>();
+  for (const block of css.match(/@font-face\s*\{[^}]*\}/gi) ?? []) {
+    const m = /font-family:\s*([^;]+)/i.exec(block);
+    if (!m) continue;
+    const family = m[1]!.trim().replace(/^['"]|['"]$/g, "").trim();
+    if (family) families.add(family);
+  }
+  return [...families];
+}
 
 /** Parse the first `:root` block's variables (first block is highest priority). */
 function collectRootVars(css: string): Map<string, string> {

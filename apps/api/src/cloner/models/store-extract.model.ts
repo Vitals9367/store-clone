@@ -1,5 +1,14 @@
 import type { NodeTree } from "@api/cloner/models/node-tree.model";
-import type { ProductData } from "@api/cloner/models/node-tree.model";
+
+/** Shopify product data fetched from the product.json endpoint. */
+export interface ProductData {
+  title: string | null;
+  vendor: string | null;
+  price: string | null;
+  featuredImage: string | null;
+  images: string[];
+  options: { name: string; values: string[] }[];
+}
 
 export interface StoreExtract {
   source: string;

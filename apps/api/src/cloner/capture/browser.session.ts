@@ -9,8 +9,6 @@ const UA =
 export interface OpenedPage {
   browser: Browser;
   page: Page;
-  /** URLs of fonts, images, stylesheets observed over the network. */
-  networkAssets: Set<string>;
 }
 
 /**
@@ -25,21 +23,13 @@ export class BrowserSession {
     const page = await browser.newPage({ viewport: VIEWPORT, userAgent: UA });
     await BrowserSession.installNameShim(page);
 
-    const networkAssets = new Set<string>();
-    page.on("response", (res) => {
-      const type = res.request().resourceType();
-      if (type === "font" || type === "image" || type === "stylesheet") {
-        networkAssets.add(res.url());
-      }
-    });
-
     await page.goto(url, { waitUntil: "load", timeout: 60_000 });
     await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => {});
 
     await BrowserSession.dismissPopups(page);
     await BrowserSession.hydrate(page);
 
-    return { browser, page, networkAssets };
+    return { browser, page };
   }
 
   /** tsx/esbuild keepNames injects __name() into serialized page.evaluate fns. */

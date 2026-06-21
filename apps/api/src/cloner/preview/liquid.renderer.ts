@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { Liquid } from "liquidjs";
 import type { NodeTree } from "@api/cloner/models/node-tree.model";
-import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
+import type { ProductData } from "@api/cloner/models/store-extract.model";
+import { LiquidConverter } from "@api/cloner/preview/liquid.converter";
 
 @Injectable()
 export class LiquidRenderer {
@@ -9,7 +10,7 @@ export class LiquidRenderer {
 
   constructor(private readonly converter: LiquidConverter) {}
 
-  async render(doc: NodeTree): Promise<string> {
+  async render(doc: NodeTree, product?: ProductData | null): Promise<string> {
     const { liquid: rawLiquid, css } = this.converter.convert(doc);
 
     // Strip {% schema %}...{% endschema %} — Shopify-only tag not supported by liquidjs
@@ -18,26 +19,26 @@ export class LiquidRenderer {
       .replace(/\{%-?\s*schema\s*-?%\}[\s\S]*?\{%-?\s*endschema\s*-?%\}/g, "")
       .replace(/\{\{\s*'[^']*\.css'\s*\|[^}]*stylesheet_tag[^}]*\}\}/g, "");
 
-    const product = doc.product
+    const productCtx = product
       ? {
-          title: doc.product.title ?? "",
-          vendor: doc.product.vendor ?? "",
-          featured_image: doc.product.featuredImage ?? "",
-          images: doc.product.images ?? [],
-          price: doc.product.price ?? "0.00",
+          title: product.title ?? "",
+          vendor: product.vendor ?? "",
+          featured_image: product.featuredImage ?? "",
+          images: product.images ?? [],
+          price: product.price ?? "0.00",
           variants: [],
-          options: doc.product.options ?? [],
+          options: product.options ?? [],
         }
       : {};
 
-    const sectionHtml = await this.engine.parseAndRender(liquid, { product });
+    const sectionHtml = await this.engine.parseAndRender(liquid, { product: productCtx });
 
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(doc.product?.title ?? doc.slug)}</title>
+<title>${escapeHtml(product?.title ?? doc.slug)}</title>
 <style>
 ${css}
 </style>

@@ -51,7 +51,7 @@ describe("TypographyExtractor — fixture (bleame)", () => {
 });
 
 describe("TypographyExtractor — pure function", () => {
-  const makeTree = (css: string, fonts: NodeTree["fonts"] = []): NodeTree => ({
+  const makeTree = (css: string): NodeTree => ({
     version: "2.0",
     source: "",
     slug: "",
@@ -60,9 +60,6 @@ describe("TypographyExtractor — pure function", () => {
     root: "n0",
     nodes: {},
     cssBundle: css,
-    fonts,
-    assets: {},
-    widgets: [],
   });
 
   it("returns null fields for empty CSS", () => {
@@ -83,13 +80,13 @@ describe("TypographyExtractor — pure function", () => {
     expect(typo.headingStack).toEqual(["Playfair Display", "serif"]);
   });
 
-  it("extracts web font refs from fonts array", () => {
-    const fonts: NodeTree["fonts"] = [
-      { family: "Inter", weight: "400", style: "normal", cssText: "" },
-      { family: "Inter", weight: "700", style: "normal", cssText: "" },
-      { family: "Lato", weight: "400", style: "normal", cssText: "" },
-    ];
-    const typo = extractTypography(makeTree("", fonts));
+  it("extracts web font refs from @font-face blocks in the cssBundle", () => {
+    const css = `
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(a.woff2); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(b.woff2); }
+      @font-face { font-family: 'Lato'; font-weight: 400; src: url(c.woff2); }
+    `;
+    const typo = extractTypography(makeTree(css));
     expect(typo.webFontRefs).toEqual(["Inter", "Lato"]);
   });
 

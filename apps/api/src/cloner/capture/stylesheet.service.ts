@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { RawCapture } from "@api/cloner/capture/raw-capture.model";
-import { UA } from "@api/cloner/services/http";
+import type { DomCapture } from "@api/cloner/capture/dom-capture.model";
+import { UA } from "@api/cloner/capture/http";
 
 /**
  * Assembles one CSS bundle in document order. Same-origin/inline rules come
@@ -9,7 +9,7 @@ import { UA } from "@api/cloner/services/http";
  */
 @Injectable()
 export class StylesheetService {
-  async assemble(raw: RawCapture): Promise<string> {
+  async assemble(raw: DomCapture): Promise<string> {
     const slots = [...raw.inlineCss];
 
     await Promise.all(

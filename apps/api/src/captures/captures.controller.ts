@@ -1,6 +1,6 @@
 import { Controller, Get, Header, NotFoundException, Param } from "@nestjs/common";
 import { CaptureRepository } from "@api/captures/capture.repository";
-import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
+import { LiquidConverter } from "@api/cloner/preview/liquid.converter";
 
 @Controller("captures")
 export class CapturesController {
