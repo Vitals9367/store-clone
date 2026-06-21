@@ -1,10 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import { ProductExtractor } from "./product.extractor";
-import { ColorExtractor } from "./color.extractor";
-import { TypographyExtractor } from "./typography.extractor";
-import { MetaExtractor } from "./meta.extractor";
-import type { NodeTree } from "../models/node-tree.model";
-import type { StoreExtract } from "../models/store-extract.model";
+import { ProductExtractor } from "@api/cloner/extraction/product.extractor";
+import { ColorExtractor } from "@api/cloner/extraction/color.extractor";
+import { TypographyExtractor } from "@api/cloner/extraction/typography.extractor";
+import { MetaExtractor } from "@api/cloner/extraction/meta.extractor";
+import type { NodeTree } from "@api/cloner/models/node-tree.model";
+import type { StoreExtract } from "@api/cloner/models/store-extract.model";
+import { slugFor } from "@api/common/utils/slug.util";
 
 @Injectable()
 export class ExtractionFacade {
@@ -46,11 +47,4 @@ export class ExtractionFacade {
       meta,
     };
   }
-}
-
-function slugFor(url: string): string {
-  const u = new URL(url);
-  const host = u.hostname.replace(/^www\./, "").split(".")[0];
-  const handle = u.pathname.split("/").filter(Boolean).pop() ?? "page";
-  return `${host}-${handle}`;
 }

@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { extractMeta } from "./meta.extractor";
+import { extractMeta } from "@api/cloner/extraction/meta.extractor";
 
-// Sample <head> HTML that mirrors what Shopify stores typically emit
 const SAMPLE_HEAD = `
 <title>Crystal Hair Eraser &amp; Skin Smoother | Bleame</title>
 <meta name="description" content="Remove body hair painlessly with the Crystal Hair Eraser.">
@@ -20,18 +19,15 @@ const SAMPLE_HEAD = `
 
 describe("MetaExtractor — pure function", () => {
   it("extracts the page title", () => {
-    const meta = extractMeta(SAMPLE_HEAD);
-    expect(meta.title).toBe("Crystal Hair Eraser & Skin Smoother | Bleame");
+    expect(extractMeta(SAMPLE_HEAD).title).toBe("Crystal Hair Eraser & Skin Smoother | Bleame");
   });
 
   it("decodes HTML entities in the title", () => {
-    const meta = extractMeta("<title>A &amp; B &lt;C&gt;</title>");
-    expect(meta.title).toBe("A & B <C>");
+    expect(extractMeta("<title>A &amp; B &lt;C&gt;</title>").title).toBe("A & B <C>");
   });
 
   it("extracts the meta description", () => {
-    const meta = extractMeta(SAMPLE_HEAD);
-    expect(meta.description).toBe("Remove body hair painlessly with the Crystal Hair Eraser.");
+    expect(extractMeta(SAMPLE_HEAD).description).toBe("Remove body hair painlessly with the Crystal Hair Eraser.");
   });
 
   it("extracts OG tags", () => {
@@ -48,13 +44,11 @@ describe("MetaExtractor — pure function", () => {
   });
 
   it("extracts canonical URL", () => {
-    const meta = extractMeta(SAMPLE_HEAD);
-    expect(meta.canonical).toBe("https://bleame.com/products/crystal-hair-eraser");
+    expect(extractMeta(SAMPLE_HEAD).canonical).toBe("https://bleame.com/products/crystal-hair-eraser");
   });
 
   it("extracts favicon", () => {
-    const meta = extractMeta(SAMPLE_HEAD);
-    expect(meta.favicon).toBe("/cdn/shop/files/favicon.ico");
+    expect(extractMeta(SAMPLE_HEAD).favicon).toBe("/cdn/shop/files/favicon.ico");
   });
 
   it("parses JSON-LD blocks", () => {
@@ -77,33 +71,23 @@ describe("MetaExtractor — pure function", () => {
   });
 
   it("handles reversed attribute order in meta tags", () => {
-    const html = `<meta content="My Description" name="description">`;
-    const meta = extractMeta(html);
-    expect(meta.description).toBe("My Description");
+    expect(extractMeta(`<meta content="My Description" name="description">`).description).toBe("My Description");
   });
 
   it("handles reversed attribute order in OG tags", () => {
-    const html = `<meta content="My OG Title" property="og:title">`;
-    const meta = extractMeta(html);
-    expect(meta.og["og:title"]).toBe("My OG Title");
+    expect(extractMeta(`<meta content="My OG Title" property="og:title">`).og["og:title"]).toBe("My OG Title");
   });
 
   it("handles reversed attribute order in canonical link", () => {
-    const html = `<link href="https://example.com/page" rel="canonical">`;
-    const meta = extractMeta(html);
-    expect(meta.canonical).toBe("https://example.com/page");
+    expect(extractMeta(`<link href="https://example.com/page" rel="canonical">`).canonical).toBe("https://example.com/page");
   });
 
   it("handles shortcut icon", () => {
-    const html = `<link rel="shortcut icon" href="/favicon.png">`;
-    const meta = extractMeta(html);
-    expect(meta.favicon).toBe("/favicon.png");
+    expect(extractMeta(`<link rel="shortcut icon" href="/favicon.png">`).favicon).toBe("/favicon.png");
   });
 
   it("skips malformed JSON-LD blocks without throwing", () => {
-    const html = `<script type="application/ld+json">{ invalid json }</script>`;
-    const meta = extractMeta(html);
-    expect(meta.jsonLd).toHaveLength(0);
+    expect(extractMeta(`<script type="application/ld+json">{ invalid json }</script>`).jsonLd).toHaveLength(0);
   });
 
   it("collects multiple JSON-LD blocks", () => {
@@ -111,12 +95,10 @@ describe("MetaExtractor — pure function", () => {
       <script type="application/ld+json">{"@type":"Product"}</script>
       <script type="application/ld+json">{"@type":"BreadcrumbList"}</script>
     `;
-    const meta = extractMeta(html);
-    expect(meta.jsonLd).toHaveLength(2);
+    expect(extractMeta(html).jsonLd).toHaveLength(2);
   });
 
   it("returns null title when no <title> tag is present", () => {
-    const meta = extractMeta("<meta name='description' content='test'>");
-    expect(meta.title).toBeNull();
+    expect(extractMeta("<meta name='description' content='test'>").title).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { ElementOrTextNode, ProductData } from "../models/PageDocument";
-import { UA } from "./http";
+import type { ElementOrTextNode, ProductData } from "@api/cloner/models/PageDocument";
+import { UA } from "@api/cloner/services/http";
 
 interface BindResult {
   product: ProductData | null;

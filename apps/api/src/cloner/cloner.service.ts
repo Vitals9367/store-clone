@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import { CaptureFacade } from "./capture/capture.facade";
-import { ExtractionFacade } from "./extraction/extraction.facade";
-import type { StoreExtract } from "./models/store-extract.model";
+import { CaptureFacade } from "@api/cloner/capture/capture.facade";
+import { ExtractionFacade } from "@api/cloner/extraction/extraction.facade";
+import type { StoreExtract } from "@api/cloner/models/store-extract.model";
 
 @Injectable()
 export class ClonerService {

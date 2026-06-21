@@ -1,20 +1,20 @@
 import { Module } from "@nestjs/common";
-import { ClonerPaths } from "./cloner-paths.service";
-import { BrowserSession } from "./services/BrowserSession";
-import { DomWalker } from "./services/DomWalker";
-import { StylesheetService } from "./services/StylesheetService";
-import { AssetService } from "./services/AssetService";
-import { WidgetDetector } from "./services/WidgetDetector";
-import { ProductBinder } from "./services/ProductBinder";
-import { LiquidConverter } from "./services/LiquidConverter";
-import { LiquidRenderer } from "./services/LiquidRenderer";
-import { CaptureFacade } from "./capture/capture.facade";
-import { ProductExtractor } from "./extraction/product.extractor";
-import { ColorExtractor } from "./extraction/color.extractor";
-import { TypographyExtractor } from "./extraction/typography.extractor";
-import { MetaExtractor } from "./extraction/meta.extractor";
-import { ExtractionFacade } from "./extraction/extraction.facade";
-import { ClonerService } from "./cloner.service";
+import { ClonerPaths } from "@api/cloner/cloner-paths.service";
+import { BrowserSession } from "@api/cloner/services/BrowserSession";
+import { DomWalker } from "@api/cloner/services/DomWalker";
+import { StylesheetService } from "@api/cloner/services/StylesheetService";
+import { AssetService } from "@api/cloner/services/AssetService";
+import { WidgetDetector } from "@api/cloner/services/WidgetDetector";
+import { ProductBinder } from "@api/cloner/services/ProductBinder";
+import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
+import { LiquidRenderer } from "@api/cloner/services/LiquidRenderer";
+import { CaptureFacade } from "@api/cloner/capture/capture.facade";
+import { ProductExtractor } from "@api/cloner/extraction/product.extractor";
+import { ColorExtractor } from "@api/cloner/extraction/color.extractor";
+import { TypographyExtractor } from "@api/cloner/extraction/typography.extractor";
+import { MetaExtractor } from "@api/cloner/extraction/meta.extractor";
+import { ExtractionFacade } from "@api/cloner/extraction/extraction.facade";
+import { ClonerService } from "@api/cloner/cloner.service";
 
 const SERVICES = [
   ClonerPaths,

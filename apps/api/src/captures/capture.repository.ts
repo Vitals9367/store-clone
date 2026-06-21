@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { CaptureEntity, type CaptureStatus } from "./capture.entity";
-import type { StoreExtract } from "../cloner/models/store-extract.model";
+import { CaptureEntity, type CaptureStatus } from "@api/captures/capture.entity";
+import type { StoreExtract } from "@api/cloner/models/store-extract.model";
 
 @Injectable()
 export class CaptureRepository {

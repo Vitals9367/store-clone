@@ -1,14 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tsconfigPaths()],
   server: {
     port: 5173,
     proxy: {
-      // API routes: /api/jobs -> http://localhost:3001/jobs
       "/api": { target: "http://localhost:3001", changeOrigin: true, rewrite: (p) => p.replace(/^\/api/, "") },
-      // Generated artifacts: preview HTML + liquid downloads
       "/files": { target: "http://localhost:3001", changeOrigin: true },
     },
   },

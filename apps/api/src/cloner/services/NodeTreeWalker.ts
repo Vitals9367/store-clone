@@ -1,4 +1,4 @@
-import type { PageDocument, ElementOrTextNode } from "../models/PageDocument";
+import type { PageDocument, ElementOrTextNode } from "@api/cloner/models/PageDocument";
 
 /**
  * Visitor traversal over a flat NodeId-keyed Node Tree (Visitor pattern).

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { join } from "path";
-import { type Env } from "../config/env.validation";
+import { type Env } from "@api/config/env.validation";
 
 /**
  * Resolves all generated-artifact paths under a single data root, taken from

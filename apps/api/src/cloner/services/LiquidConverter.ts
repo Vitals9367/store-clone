@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common";
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join } from "path";
-import type { Asset, PageDocument, ElementOrTextNode } from "../models/PageDocument";
-import { ClonerPaths } from "../cloner-paths.service";
-import { WIDGETS_RUNTIME } from "../runtime/widgetsRuntime";
-import { VOID_TAGS, attrsToString, escapeHtmlText, pseudoRule } from "./markup";
-import { NodeTreeWalker } from "./NodeTreeWalker";
+import type { Asset, PageDocument, ElementOrTextNode } from "@api/cloner/models/PageDocument";
+import { ClonerPaths } from "@api/cloner/cloner-paths.service";
+import { WIDGETS_RUNTIME } from "@api/cloner/runtime/widgetsRuntime";
+import { VOID_TAGS, attrsToString, escapeHtmlText, pseudoRule } from "@api/cloner/services/markup";
+import { NodeTreeWalker } from "@api/cloner/services/NodeTreeWalker";
 
 export interface LiquidTheme {
   sectionPath: string;

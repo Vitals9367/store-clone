@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { Liquid } from "liquidjs";
-import type { PageDocument } from "../models/PageDocument";
-import { LiquidConverter } from "./LiquidConverter";
+import type { PageDocument } from "@api/cloner/models/PageDocument";
+import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
 
 @Injectable()
 export class LiquidRenderer {

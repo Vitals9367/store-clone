@@ -2,9 +2,9 @@ import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { BullModule } from "@nestjs/bullmq";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import { validate, type Env } from "./config/env.validation";
-import { JobsModule } from "./jobs/jobs.module";
-import { CapturesModule } from "./captures/captures.module";
+import { validate, type Env } from "@api/config/env.validation";
+import { JobsModule } from "@api/jobs/jobs.module";
+import { CapturesModule } from "@api/captures/captures.module";
 
 @Module({
   imports: [

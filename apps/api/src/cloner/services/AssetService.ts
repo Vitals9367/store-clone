@@ -2,9 +2,9 @@ import { Injectable } from "@nestjs/common";
 import { createHash } from "crypto";
 import { mkdirSync, writeFileSync } from "fs";
 import { join } from "path";
-import type { Asset, ElementOrTextNode, FontFace } from "../models/PageDocument";
-import { ClonerPaths } from "../cloner-paths.service";
-import { UA } from "./http";
+import type { Asset, ElementOrTextNode, FontFace } from "@api/cloner/models/PageDocument";
+import { ClonerPaths } from "@api/cloner/cloner-paths.service";
+import { UA } from "@api/cloner/services/http";
 
 const FONT_EXT = /\.(woff2?|ttf|otf|eot)(\?|$)/i;
 const IMG_EXT = /\.(png|jpe?g|gif|webp|avif|svg|ico)(\?|$)/i;

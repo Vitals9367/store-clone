@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { RawCapture } from "../models/PageDocument";
-import { UA } from "./http";
+import type { RawCapture } from "@api/cloner/capture/raw-capture.model";
+import { UA } from "@api/cloner/services/http";
 
 /**
  * Assembles one CSS bundle in document order. Same-origin/inline rules come

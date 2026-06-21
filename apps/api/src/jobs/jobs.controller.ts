@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post, Sse, BadRequestException, MessageEvent } from "@nestjs/common";
 import { Observable, interval, from, switchMap, map, takeWhile, distinctUntilChanged } from "rxjs";
-import { JobsService, type JobStatus } from "./jobs.service";
-import { CreateJobDto } from "./dto/create-job.dto";
+import { JobsService, type JobStatus } from "@api/jobs/jobs.service";
+import { CreateJobDto } from "@api/jobs/dto/create-job.dto";
 
 const TERMINAL = new Set(["completed", "failed"]);
 

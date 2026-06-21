@@ -1,11 +1,11 @@
 import { Processor, WorkerHost } from "@nestjs/bullmq";
 import { Logger } from "@nestjs/common";
 import { type Job } from "bullmq";
-import { CAPTURE_QUEUE } from "./queue.constants";
-import { ClonerService } from "../cloner/cloner.service";
-import { LiquidRenderer } from "../cloner/services/LiquidRenderer";
-import { CaptureRepository } from "../captures/capture.repository";
-import type { PageDocument } from "../cloner/models/PageDocument";
+import { CAPTURE_QUEUE } from "@api/jobs/queue.constants";
+import { ClonerService } from "@api/cloner/cloner.service";
+import { LiquidRenderer } from "@api/cloner/services/LiquidRenderer";
+import { CaptureRepository } from "@api/captures/capture.repository";
+import type { PageDocument } from "@api/cloner/models/PageDocument";
 
 export interface CaptureJobData {
   url: string;

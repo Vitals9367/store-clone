@@ -1,8 +1,10 @@
 import { defineConfig } from "vitest/config";
+import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
+  plugins: [tsconfigPaths({ projects: ["./tsconfig.test.json"] })],
   test: {
-    include: ["src/**/*.spec.ts"],
-    exclude: ["dist/**", "node_modules/**"],
+    include: ["test/**/*.spec.ts"],
+    exclude: ["test/live-extract.spec.ts", "dist/**", "node_modules/**"],
   },
 });

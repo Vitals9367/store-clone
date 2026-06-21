@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { BadRequestException } from "@nestjs/common";
-import { JobsController } from "./jobs.controller";
-import type { JobsService } from "./jobs.service";
+import { JobsController } from "@api/jobs/jobs.controller";
+import type { JobsService } from "@api/jobs/jobs.service";
 
 function controller(enqueue = vi.fn().mockResolvedValue({ jobId: "1" })) {
   const jobs = { enqueue } as unknown as JobsService;

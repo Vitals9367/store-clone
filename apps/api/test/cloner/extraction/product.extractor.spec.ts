@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildProductJsonUrl, parseProductData } from "./product.extractor";
+import { buildProductJsonUrl, parseProductData } from "@api/cloner/extraction/product.extractor";
 
 describe("buildProductJsonUrl", () => {
   it("appends .json to a clean product URL", () => {
@@ -37,26 +37,22 @@ describe("parseProductData", () => {
   });
 
   it("picks the first variant price", () => {
-    const result = parseProductData(rawProduct);
-    expect(result.price).toBe("29.99");
+    expect(parseProductData(rawProduct).price).toBe("29.99");
   });
 
   it("picks the first image as featuredImage", () => {
-    const result = parseProductData(rawProduct);
-    expect(result.featuredImage).toBe("https://cdn.shopify.com/image1.jpg");
+    expect(parseProductData(rawProduct).featuredImage).toBe("https://cdn.shopify.com/image1.jpg");
   });
 
   it("collects all image srcs", () => {
-    const result = parseProductData(rawProduct);
-    expect(result.images).toEqual([
+    expect(parseProductData(rawProduct).images).toEqual([
       "https://cdn.shopify.com/image1.jpg",
       "https://cdn.shopify.com/image2.jpg",
     ]);
   });
 
   it("maps options", () => {
-    const result = parseProductData(rawProduct);
-    expect(result.options).toEqual([{ name: "Size", values: ["S", "M", "L"] }]);
+    expect(parseProductData(rawProduct).options).toEqual([{ name: "Size", values: ["S", "M", "L"] }]);
   });
 
   it("handles missing variants and images gracefully", () => {

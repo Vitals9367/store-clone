@@ -1,13 +1,12 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { LiquidConverter } from "./services/LiquidConverter";
-import { LiquidRenderer } from "./services/LiquidRenderer";
-import { ClonerPaths } from "./cloner-paths.service";
-import type { PageDocument } from "./models/PageDocument";
+import { LiquidConverter } from "@api/cloner/services/LiquidConverter";
+import { LiquidRenderer } from "@api/cloner/services/LiquidRenderer";
+import { ClonerPaths } from "@api/cloner/cloner-paths.service";
+import type { PageDocument } from "@api/cloner/models/PageDocument";
 
-const fixture = join(__dirname, "../../test/fixtures/bleame-crystal-hair-eraser.json");
-// render(doc)/convert(doc) are pure — paths is unused, so a default root is fine.
+const fixture = join(__dirname, "../fixtures/bleame-crystal-hair-eraser.json");
 const paths = new ClonerPaths({ get: () => undefined } as never);
 
 let doc: PageDocument;

@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectQueue } from "@nestjs/bullmq";
 import { Queue } from "bullmq";
-import { CAPTURE_QUEUE } from "./queue.constants";
-import type { CaptureJobData } from "./capture.processor";
+import { CAPTURE_QUEUE } from "@api/jobs/queue.constants";
+import type { CaptureJobData } from "@api/jobs/capture.processor";
 
 export interface JobStatus {
   id: string;

@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import { CaptureEntity } from "./capture.entity";
-import { CaptureRepository } from "./capture.repository";
-import { CapturesController } from "./captures.controller";
-import { ClonerModule } from "../cloner/cloner.module";
+import { CaptureEntity } from "@api/captures/capture.entity";
+import { CaptureRepository } from "@api/captures/capture.repository";
+import { CapturesController } from "@api/captures/captures.controller";
+import { ClonerModule } from "@api/cloner/cloner.module";
 
 @Module({
   imports: [TypeOrmModule.forFeature([CaptureEntity]), ClonerModule],

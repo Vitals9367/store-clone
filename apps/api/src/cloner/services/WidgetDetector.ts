@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { ElementOrTextNode, Widget, WidgetType } from "../models/PageDocument";
+import type { ElementOrTextNode, Widget, WidgetType } from "@api/cloner/models/PageDocument";
 
 const CAROUSEL_RE = /\b(swiper|slick-slider|flickity-enabled|splide|slider-component|media-gallery|product-gallery|flick)\b/i;
 const STICKY_RE = /\b(sticky-atc|sticky-cart|sticky-add|product-form--sticky|sticky-bar)\b/i;

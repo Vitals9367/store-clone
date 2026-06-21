@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { extractColors } from "./color.extractor";
-import type { NodeTree } from "../models/node-tree.model";
+import { extractColors } from "@api/cloner/extraction/color.extractor";
+import type { NodeTree } from "@api/cloner/models/node-tree.model";
 
-const FIXTURE = join(__dirname, "../../../test/fixtures/bleame-crystal-hair-eraser.json");
+const FIXTURE = join(__dirname, "../../fixtures/bleame-crystal-hair-eraser.json");
 
 let nodeTree: NodeTree;
 beforeAll(() => {
@@ -46,7 +46,6 @@ describe("ColorExtractor — fixture (bleame)", () => {
     const heading = tokens.find((t) => t.name === "--heading-color");
     expect(heading).toBeDefined();
     expect(heading!.role).toBe("heading");
-    // 46, 42, 57 → #2e2a39
     expect(heading!.hex).toBe("#2e2a39");
   });
 
@@ -63,15 +62,12 @@ describe("ColorExtractor — fixture (bleame)", () => {
     const btn = tokens.find((t) => t.name === "--primary-button-background");
     expect(btn).toBeDefined();
     expect(btn!.role).toBe("primary_button_background");
-    // 112, 105, 188 → #7069bc
     expect(btn!.hex).toBe("#7069bc");
   });
 
   it("the heading token appears only once (root_ duplicate collapsed)", () => {
     const tokens = extractColors(nodeTree.cssBundle);
-    const headingTokens = tokens.filter(
-      (t) => t.hex === "#2e2a39" && t.role === "heading"
-    );
+    const headingTokens = tokens.filter((t) => t.hex === "#2e2a39" && t.role === "heading");
     expect(headingTokens.length).toBe(1);
   });
 });
@@ -96,7 +92,6 @@ describe("ColorExtractor — pure function", () => {
       --root-accent: 100, 100, 100;
     }`;
     const tokens = extractColors(css);
-    // Both map to the same hex+role → should deduplicate to 1
     const accent = tokens.filter((t) => t.hex === "#646464");
     expect(accent.length).toBe(1);
   });

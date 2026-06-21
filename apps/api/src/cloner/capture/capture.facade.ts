@@ -1,18 +1,12 @@
 import { Injectable } from "@nestjs/common";
-import type { NodeTree } from "../models/node-tree.model";
-import { BrowserSession } from "../services/BrowserSession";
-import { DomWalker } from "../services/DomWalker";
-import { StylesheetService } from "../services/StylesheetService";
-import { AssetService } from "../services/AssetService";
-import { WidgetDetector } from "../services/WidgetDetector";
-import { ProductBinder } from "../services/ProductBinder";
-
-export function slugFor(url: string): string {
-  const u = new URL(url);
-  const host = u.hostname.replace(/^www\./, "").split(".")[0];
-  const handle = u.pathname.split("/").filter(Boolean).pop() ?? "page";
-  return `${host}-${handle}`;
-}
+import type { NodeTree } from "@api/cloner/models/node-tree.model";
+import { BrowserSession } from "@api/cloner/services/BrowserSession";
+import { DomWalker } from "@api/cloner/services/DomWalker";
+import { StylesheetService } from "@api/cloner/services/StylesheetService";
+import { AssetService } from "@api/cloner/services/AssetService";
+import { WidgetDetector } from "@api/cloner/services/WidgetDetector";
+import { ProductBinder } from "@api/cloner/services/ProductBinder";
+import { slugFor } from "@api/common/utils/slug.util";
 
 @Injectable()
 export class CaptureFacade {

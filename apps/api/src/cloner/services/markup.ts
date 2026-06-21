@@ -1,4 +1,4 @@
-import type { PseudoStyle } from "../models/PageDocument";
+import type { PseudoStyle } from "@api/cloner/models/PageDocument";
 
 export const VOID_TAGS = new Set([
   "area", "base", "br", "col", "embed", "hr", "img", "input",
