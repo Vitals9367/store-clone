@@ -4,6 +4,7 @@ import { BullModule } from "@nestjs/bullmq";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { validate, type Env } from "./config/env.validation";
 import { JobsModule } from "./jobs/jobs.module";
+import { CapturesModule } from "./captures/captures.module";
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { JobsModule } from "./jobs/jobs.module";
       }),
     }),
     JobsModule,
+    CapturesModule,
   ],
 })
 export class AppModule {}

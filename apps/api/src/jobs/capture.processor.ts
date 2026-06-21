@@ -2,7 +2,8 @@ import { Processor, WorkerHost } from "@nestjs/bullmq";
 import { Logger } from "@nestjs/common";
 import { type Job } from "bullmq";
 import { CAPTURE_QUEUE } from "./queue.constants";
-import { PipelineService, type PipelineResult } from "./pipeline.service";
+import { ClonerService } from "../cloner/cloner.service";
+import { CaptureRepository } from "../captures/capture.repository";
 
 export interface CaptureJobData {
   url: string;
@@ -16,14 +17,18 @@ export interface CaptureJobData {
 export class CaptureProcessor extends WorkerHost {
   private readonly logger = new Logger(CaptureProcessor.name);
 
-  constructor(private readonly pipeline: PipelineService) {
+  constructor(
+    private readonly cloner: ClonerService,
+    private readonly captures: CaptureRepository
+  ) {
     super();
   }
 
-  async process(job: Job<CaptureJobData>): Promise<PipelineResult> {
-    this.logger.log(`capture job ${job.id}: ${job.data.url}`);
-    return this.pipeline.run(job.data.url, (percent, stage) =>
-      job.updateProgress({ percent, stage })
-    );
+  async process(job: Job<CaptureJobData>): Promise<{ captureId: string }> {
+    const { url } = job.data;
+    this.logger.log(`capture job ${job.id}: ${url}`);
+    const extract = await this.cloner.extractStore(url);
+    const entity = await this.captures.save(extract, "ready");
+    return { captureId: entity.id };
   }
 }

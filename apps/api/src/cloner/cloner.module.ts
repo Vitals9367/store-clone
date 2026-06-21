@@ -10,6 +10,10 @@ import { CaptureService } from "./services/CaptureService";
 import { HtmlRenderer } from "./services/HtmlRenderer";
 import { LiquidConverter } from "./services/LiquidConverter";
 import { VerifyService } from "./services/VerifyService";
+import { CaptureFacade } from "./capture/capture.facade";
+import { ProductExtractor } from "./extraction/product.extractor";
+import { ExtractionFacade } from "./extraction/extraction.facade";
+import { ClonerService } from "./cloner.service";
 
 const SERVICES = [
   ClonerPaths,
@@ -23,6 +27,10 @@ const SERVICES = [
   HtmlRenderer,
   LiquidConverter,
   VerifyService,
+  CaptureFacade,
+  ProductExtractor,
+  ExtractionFacade,
+  ClonerService,
 ];
 
 /** Page-cloning pipeline as injectable providers (DOM capture -> PageDocument -> HTML / Liquid). */
