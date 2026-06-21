@@ -57,6 +57,7 @@ export class CaptureService {
         assets,
         widgets,
         product: product ?? undefined,
+        headHtml: raw.headHtml,
       };
 
       mkdirSync(this.paths.samplesDir(), { recursive: true });

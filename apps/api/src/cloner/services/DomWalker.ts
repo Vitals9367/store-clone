@@ -115,5 +115,7 @@ function inPageWalk(): RawCapture {
     }
   });
 
-  return { root, nodes, inlineCss, crossOriginHrefs };
+  const headHtml = document.head?.outerHTML ?? "";
+
+  return { root, nodes, inlineCss, crossOriginHrefs, headHtml };
 }

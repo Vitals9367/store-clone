@@ -25,7 +25,7 @@ export class ExtractionFacade {
   async extract(
     url: string,
     nodeTree: NodeTree,
-    headHtml = ""
+    headHtml = nodeTree.headHtml ?? ""
   ): Promise<StoreExtract> {
     const slug = slugFor(url);
     const [product, colors, typography, meta] = await Promise.all([

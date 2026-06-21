@@ -26,6 +26,8 @@ export interface PageDocument {
   widgets: Widget[];
   /** Shopify product data, fetched during capture and used for Liquid bindings. */
   product?: ProductData;
+  /** Raw `<head>` outerHTML, captured for metadata extraction (title/OG/canonical/JSON-LD). */
+  headHtml?: string;
 }
 
 export interface ElementOrTextNode {
@@ -104,4 +106,6 @@ export interface RawCapture {
   inlineCss: string[];
   /** Cross-origin stylesheet hrefs to refetch server-side, positioned by index. */
   crossOriginHrefs: { index: number; href: string }[];
+  /** Raw `<head>` outerHTML, for metadata extraction. */
+  headHtml: string;
 }
