@@ -11,7 +11,7 @@ import {
   type MessageEvent,
 } from "@nestjs/common";
 import { Observable, interval, from, switchMap, map, takeWhile, distinctUntilChanged } from "rxjs";
-import { PageCloneService } from "@api/page-clones/page-clone.service";
+import { PageCloneJobService } from "@api/page-clones/page-clone-job.service";
 import { PageCloneRepository } from "@api/page-clones/page-clone.repository";
 import { LiquidConverter } from "@api/renderer/liquid.converter";
 import { CreatePageCloneDto } from "@api/page-clones/dto/create-page-clone.dto";
@@ -21,7 +21,7 @@ const TERMINAL_STATES = new Set(["completed", "failed"]);
 @Controller("page-clones")
 export class PageClonesController {
   constructor(
-    private readonly pageCloneService: PageCloneService,
+    private readonly pageCloneService: PageCloneJobService,
     private readonly pageClones: PageCloneRepository,
     private readonly liquidConverter: LiquidConverter
   ) {}

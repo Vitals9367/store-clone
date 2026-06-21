@@ -7,7 +7,7 @@ import { PAGE_CLONE_QUEUE } from "@api/page-clones/queue.constants";
 import { PageCloneEntity } from "@api/page-clones/page-clone.entity";
 import { PageCloneRepository } from "@api/page-clones/page-clone.repository";
 import { PageCloneProcessor } from "@api/page-clones/page-clone.processor";
-import { PageCloneService } from "@api/page-clones/page-clone.service";
+import { PageCloneJobService } from "@api/page-clones/page-clone-job.service";
 import { PageClonesController } from "@api/page-clones/page-clones.controller";
 
 @Module({
@@ -18,7 +18,7 @@ import { PageClonesController } from "@api/page-clones/page-clones.controller";
     RendererModule,
   ],
   controllers: [PageClonesController],
-  providers: [PageCloneRepository, PageCloneProcessor, PageCloneService],
+  providers: [PageCloneRepository, PageCloneProcessor, PageCloneJobService],
   exports: [PageCloneRepository],
 })
 export class PageClonesModule {}
