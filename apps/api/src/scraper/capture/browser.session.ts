@@ -47,7 +47,7 @@ export class BrowserSession implements IBrowserSession {
         return;
       }
 
-      if (ct.startsWith("image/") && !ct.includes("svg")) {
+      if (ct.startsWith("image/")) {
         if (!networkLog.imageUrls.includes(resUrl)) networkLog.imageUrls.push(resUrl);
         return;
       }

@@ -36,6 +36,9 @@ export class ScraperService implements IScraper {
       const raw = await this.walker.walk(page);
       const cssBundle = await this.stylesheets.assemble(raw);
 
+      const headScriptUrls = parseHeadScriptUrls(raw.headHtml ?? "");
+      const allScriptUrls = [...new Set([...headScriptUrls, ...networkLog.scriptUrls])];
+
       const nodeTree: NodeTree = {
         version: "2.0" as const,
         source: url,
@@ -44,7 +47,7 @@ export class ScraperService implements IScraper {
         cssBundle,
         headHtml: raw.headHtml,
         inlineScripts: raw.inlineScripts,
-        scriptUrls: networkLog.scriptUrls,
+        scriptUrls: allScriptUrls,
       };
 
       const [product, colors, typography, meta] = await Promise.all([
@@ -72,6 +75,17 @@ export class ScraperService implements IScraper {
       await browser.close();
     }
   }
+}
+
+function parseHeadScriptUrls(headHtml: string): string[] {
+  const urls: string[] = [];
+  const re = /<script[^>]+src="([^"]+)"/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(headHtml)) !== null) {
+    const src = m[1]!.replace(/&amp;/g, "&");
+    urls.push(src.startsWith("//") ? "https:" + src : src);
+  }
+  return urls;
 }
 
 function buildTree(capture: DomCapture): TreeNode {

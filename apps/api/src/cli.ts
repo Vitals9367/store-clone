@@ -8,7 +8,7 @@ import { RendererModule } from "@api/renderer/renderer.module";
 import { ScraperService } from "@api/scraper/scraper.service";
 import { LiquidRenderer } from "@api/renderer/liquid.renderer";
 import { LiquidConverter } from "@api/renderer/liquid.converter";
-import { downloadAssets, assetFilename, type DownloadedAsset } from "@api/common/asset-downloader";
+import { downloadAssets, type DownloadedAsset } from "@api/common/asset-downloader";
 import type { StoreExtract } from "@api/scraper/dto/store-extract.dto";
 
 @Module({ imports: [ScraperModule, RendererModule] })
@@ -40,13 +40,16 @@ async function main() {
       const outDir = outArg ?? join("output", extract.slug);
       const assetsDir = join(outDir, "assets");
 
-      const allUrls = [
+      const metaImageUrls = collectMetaImages(extract);
+
+      const allUrls = unique([
         ...extract.fontUrls,
         ...extract.imageUrls,
         ...extract.nodeTree.scriptUrls,
-      ];
+        ...metaImageUrls,
+      ]);
 
-      process.stderr.write(`Downloading ${allUrls.length} assets (fonts + images + JS) ...\n`);
+      process.stderr.write(`Downloading ${allUrls.length} assets (fonts + images + JS + meta) ...\n`);
       const downloaded = await downloadAssets(allUrls, assetsDir);
       process.stderr.write(`Downloaded ${downloaded.length}/${allUrls.length}\n`);
 
@@ -61,21 +64,19 @@ async function main() {
       const raw = await readFile(join(folder, "extract.json"), "utf8");
       const data = JSON.parse(raw) as StoreExtract & { _assets?: Record<string, string> };
       const assetMap: Record<string, string> = data._assets ?? {};
+      const normMap = buildNormalizedMap(assetMap);
 
-      // Rewrite CSS bundle URLs to local assets
-      const css = rewriteText(data.nodeTree.cssBundle, assetMap);
+      const css = rewriteText(data.nodeTree.cssBundle, normMap);
       const nodeTree = { ...data.nodeTree, cssBundle: css };
 
       const converter = app.get(LiquidConverter);
       const renderer = app.get(LiquidRenderer);
 
       const { liquid, css: sectionCss, template } = converter.convert(nodeTree);
-
       const html = await renderer.render(nodeTree, data.product);
 
-      // Rewrite all URLs in HTML (src, srcset, href, script src)
-      const htmlLocal = rewriteHtml(html, assetMap);
-      const sectionCssLocal = rewriteText(sectionCss, assetMap);
+      const htmlLocal = rewriteHtml(html, normMap);
+      const sectionCssLocal = rewriteText(sectionCss, normMap);
 
       await writeFile(join(folder, "preview.html"), htmlLocal);
       await writeFile(join(folder, "section.liquid"), liquid);
@@ -93,27 +94,57 @@ async function main() {
   }
 }
 
-function buildAssetMap(assets: DownloadedAsset[]): Record<string, string> {
-  const map: Record<string, string> = {};
-  for (const { originalUrl, filename } of assets) {
-    map[originalUrl] = filename;
+// ─── URL helpers ─────────────────────────────────────────────────────────────
+
+// Expand protocol-relative and normalize Shopify dimension params (width/height/crop).
+// Two URLs that differ only in those params resolve to the same asset.
+function normalizeUrl(raw: string): string {
+  const withProto = raw.startsWith("//") ? "https:" + raw : raw;
+  try {
+    const u = new URL(withProto);
+    u.searchParams.delete("width");
+    u.searchParams.delete("height");
+    u.searchParams.delete("crop");
+    return u.toString();
+  } catch {
+    return withProto;
   }
-  return map;
 }
 
-// Rewrite plain URL occurrences in any text (CSS, HTML)
-function rewriteText(text: string, assetMap: Record<string, string>): string {
-  let out = text;
+// Build a normalized-URL → filename lookup (used during render rewriting).
+// Keys are normalized so they match HTML src attributes regardless of width param.
+function buildNormalizedMap(assetMap: Record<string, string>): Map<string, string> {
+  const m = new Map<string, string>();
   for (const [url, filename] of Object.entries(assetMap)) {
-    out = out.replaceAll(url, `./assets/${filename}`);
+    m.set(normalizeUrl(url), filename);
+  }
+  return m;
+}
+
+function lookupAsset(url: string, normMap: Map<string, string>): string | undefined {
+  return normMap.get(normalizeUrl(url));
+}
+
+// ─── Text / HTML rewriting ───────────────────────────────────────────────────
+
+function rewriteText(text: string, normMap: Map<string, string>): string {
+  let out = text;
+  for (const [normUrl, filename] of normMap) {
+    // Replace both https:// and protocol-relative // variants
+    out = out.replaceAll(normUrl, `./assets/${filename}`);
+    const protoRelative = normUrl.replace(/^https?:\/\//, "//");
+    out = out.replaceAll(protoRelative, `./assets/${filename}`);
   }
   return out;
 }
 
-// Rewrite HTML — also handles srcset (comma-separated url+descriptor pairs)
-function rewriteHtml(html: string, assetMap: Record<string, string>): string {
-  // First rewrite srcset attributes specially
-  let out = html.replace(/srcset="([^"]+)"/g, (_, srcset: string) => {
+function rewriteHtml(html: string, normMap: Map<string, string>): string {
+  // Expand protocol-relative URLs to https:// so attribute-level rewriting works
+  let out = html
+    .replace(/(src|href|srcset)="\/\/([^"]+)"/g, '$1="https://$2"');
+
+  // Rewrite srcset (comma-separated "url descriptor" pairs)
+  out = out.replace(/srcset="([^"]+)"/g, (_, srcset: string) => {
     const rewritten = srcset
       .split(",")
       .map((part) => {
@@ -123,16 +154,52 @@ function rewriteHtml(html: string, assetMap: Record<string, string>): string {
           spaceIdx > 0
             ? [trimmed.slice(0, spaceIdx), trimmed.slice(spaceIdx)]
             : [trimmed, ""];
-        const local = assetMap[urlPart];
-        return local ? `./assets/${local}${descriptor}` : part;
+        const filename = lookupAsset(urlPart, normMap);
+        return filename ? `./assets/${filename}${descriptor}` : part;
       })
       .join(", ");
     return `srcset="${rewritten}"`;
   });
 
-  // Then plain URL replacement for src, href, script src, CSS url()
-  out = rewriteText(out, assetMap);
+  // Rewrite src / href / url() using normalized lookup
+  out = out.replace(/(src|href)="(https?:\/\/[^"]+)"/g, (match, attr, url) => {
+    const filename = lookupAsset(url, normMap);
+    return filename ? `${attr}="./assets/${filename}"` : match;
+  });
+
+  // Remaining occurrences (CSS url(), data attrs, etc.)
+  out = rewriteText(out, normMap);
   return out;
+}
+
+// ─── Misc helpers ─────────────────────────────────────────────────────────────
+
+function collectMetaImages(extract: StoreExtract): string[] {
+  const urls: string[] = [];
+  const add = (u: string | null | undefined) => {
+    if (!u) return;
+    const normalized = u.startsWith("//") ? "https:" + u : u;
+    // Strip HTML entities
+    urls.push(normalized.replace(/&amp;/g, "&"));
+  };
+
+  add(extract.meta.favicon);
+  add(extract.meta.og["og:image"]);
+  add(extract.meta.twitter["twitter:image"]);
+  add(extract.meta.twitter["twitter:image:src"]);
+  return urls;
+}
+
+function buildAssetMap(assets: DownloadedAsset[]): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const { originalUrl, filename } of assets) {
+    map[originalUrl] = filename;
+  }
+  return map;
+}
+
+function unique(urls: string[]): string[] {
+  return [...new Set(urls)];
 }
 
 main().catch((err) => {
