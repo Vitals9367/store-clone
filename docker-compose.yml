@@ -1,0 +1,33 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: cloner-redis
+    ports:
+      - "6380:6379"            # host 6380 -> avoid clashing with other local redis
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloner-postgres
+    environment:
+      POSTGRES_USER: cloner
+      POSTGRES_PASSWORD: cloner
+      POSTGRES_DB: cloner
+    ports:
+      - "5434:5432"            # host 5434 -> avoid clashing with other local postgres
+    volumes:
+      - cloner-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloner -d cloner"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+volumes:
+  cloner-pg:

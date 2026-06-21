@@ -1,0 +1,29 @@
+{
+  "name": "adams-shopify-cloner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shopify page cloner: NestJS/BullMQ API (capture pipeline inlined) + React page.",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --filter=api --filter=web",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write . --ignore-path .gitignore",
+    "format:check": "prettier --check . --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "catalog:default",
+    "@tooling/eslint-config": "workspace:*",
+    "@tooling/prettier-config": "workspace:*",
+    "@tooling/typescript-config": "workspace:*",
+    "eslint": "catalog:default",
+    "prettier": "catalog:default",
+    "prettier-plugin-tailwindcss": "catalog:tailwind",
+    "turbo": "^2.6.1"
+  }
+}

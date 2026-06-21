@@ -1,0 +1,68 @@
+# Production stack for a single VM. All services, built from source.
+#   cd infra/prod && docker compose up -d --build
+# App is served on port 80 (the web container reverse-proxies the API).
+#
+# Build context is the repo root (../..), so the Dockerfiles can see the whole
+# pnpm workspace.
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cloner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloner}
+      POSTGRES_DB: ${POSTGRES_DB:-cloner}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cloner} -d ${POSTGRES_DB:-cloner}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      DATABASE_URL: postgresql://${POSTGRES_USER:-cloner}:${POSTGRES_PASSWORD:-cloner}@postgres:5432/${POSTGRES_DB:-cloner}
+      CLONER_DATA_DIR: /data
+    volumes:
+      - cloner-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-80}:80"
+    depends_on:
+      - api
+
+volumes:
+  redis-data:
+  pg-data:
+  cloner-data:

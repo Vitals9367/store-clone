@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+data
+out
+output
+theme
+.git
+*.log
+.DS_Store
+**/.env
