@@ -1,4 +1,4 @@
-import type { PageCloneJobStatus } from "@api/page-clones/page-clone-job.service";
+import type { PageCloneJobStatus } from "@api/page-clone-jobs/page-clone-job.service";
 
 export interface IPageCloneJobService {
   enqueue(url: string): Promise<{ id: string }>;

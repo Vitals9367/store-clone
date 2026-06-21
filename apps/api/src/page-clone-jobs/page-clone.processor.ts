@@ -1,8 +1,8 @@
 import { Processor, WorkerHost } from "@nestjs/bullmq";
 import { Logger } from "@nestjs/common";
 import { type Job } from "bullmq";
-import { PAGE_CLONE_QUEUE } from "@api/page-clones/queue.constants";
-import { PageCloningService } from "@api/page-clones/page-cloning.service";
+import { PAGE_CLONE_QUEUE } from "@api/page-clone-jobs/queue.constants";
+import { PageCloningService } from "@api/page-clone-jobs/page-cloning.service";
 
 export interface PageCloneJobData {
   url: string;

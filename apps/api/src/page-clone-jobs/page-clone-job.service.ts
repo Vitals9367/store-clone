@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectQueue } from "@nestjs/bullmq";
 import { Queue } from "bullmq";
-import { PAGE_CLONE_QUEUE } from "@api/page-clones/queue.constants";
-import type { PageCloneJobData } from "@api/page-clones/page-clone.processor";
-import type { IPageCloneJobService } from "@api/page-clones/interfaces/page-clone-job-service.interface";
+import { PAGE_CLONE_QUEUE } from "@api/page-clone-jobs/queue.constants";
+import type { PageCloneJobData } from "@api/page-clone-jobs/page-clone.processor";
+import type { IPageCloneJobService } from "@api/page-clone-jobs/interfaces/page-clone-job-service.interface";
 
 export interface PageCloneJobStatus {
   id: string;

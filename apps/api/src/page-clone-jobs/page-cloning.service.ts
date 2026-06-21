@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { ScraperService } from "@api/scraper/scraper.service";
 import { LiquidRenderer } from "@api/renderer/liquid.renderer";
-import { PageCloneRepository } from "@api/page-clones/page-clone.repository";
-import type { IPageCloningService } from "@api/page-clones/interfaces/page-cloning-service.interface";
+import { PageCloneRepository } from "@api/page-clone-jobs/page-clone.repository";
+import type { IPageCloningService } from "@api/page-clone-jobs/interfaces/page-cloning-service.interface";
 
 @Injectable()
 export class PageCloningService implements IPageCloningService {
