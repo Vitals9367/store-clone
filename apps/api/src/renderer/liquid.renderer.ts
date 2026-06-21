@@ -3,9 +3,10 @@ import { Liquid } from "liquidjs";
 import type { NodeTree } from "@api/scraper/models/node-tree.model";
 import type { ProductData } from "@api/scraper/models/store-extract.model";
 import { LiquidConverter } from "@api/renderer/liquid.converter";
+import type { ILiquidRenderer } from "@api/renderer/interfaces/liquid-renderer.interface";
 
 @Injectable()
-export class LiquidRenderer {
+export class LiquidRenderer implements ILiquidRenderer {
   private readonly engine = new Liquid({ strictVariables: false, strictFilters: false });
 
   constructor(private readonly converter: LiquidConverter) {}

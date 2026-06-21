@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { DomCapture } from "@api/scraper/capture/dom-capture.model";
 import { UA } from "@api/scraper/capture/http";
+import type { IStylesheet } from "@api/scraper/interfaces/stylesheet.interface";
 
 /**
  * Assembles one CSS bundle in document order. Same-origin/inline rules come
@@ -8,7 +9,7 @@ import { UA } from "@api/scraper/capture/http";
  * and spliced into their original position so the cascade holds.
  */
 @Injectable()
-export class StylesheetService {
+export class StylesheetService implements IStylesheet {
   async assemble(raw: DomCapture): Promise<string> {
     const slots = [...raw.inlineCss];
 

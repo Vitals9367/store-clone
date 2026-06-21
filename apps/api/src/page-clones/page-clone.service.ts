@@ -3,6 +3,7 @@ import { InjectQueue } from "@nestjs/bullmq";
 import { Queue } from "bullmq";
 import { PAGE_CLONE_QUEUE } from "@api/page-clones/queue.constants";
 import type { PageCloneJobData } from "@api/page-clones/page-clone.processor";
+import type { IPageCloneService } from "@api/page-clones/interfaces/page-clone-service.interface";
 
 export interface PageCloneJobStatus {
   id: string;
@@ -13,7 +14,7 @@ export interface PageCloneJobStatus {
 }
 
 @Injectable()
-export class PageCloneService {
+export class PageCloneService implements IPageCloneService {
   constructor(@InjectQueue(PAGE_CLONE_QUEUE) private readonly queue: Queue<PageCloneJobData>) {}
 
   async enqueue(url: string): Promise<{ id: string }> {

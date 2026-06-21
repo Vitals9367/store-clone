@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common";
 import type { NodeTree, ElementOrTextNode } from "@api/scraper/models/node-tree.model";
 import { VOID_TAGS, attrsToString, escapeHtmlText } from "@api/renderer/markup";
 import { NodeTreeWalker } from "@api/renderer/node-tree.walker";
+import type { ILiquidConverter } from "@api/renderer/interfaces/liquid-converter.interface";
 
 // Walks a node tree into Liquid markup, emitting captured URLs verbatim.
 class LiquidNodeWalker extends NodeTreeWalker<string> {
@@ -29,7 +30,7 @@ class LiquidNodeWalker extends NodeTreeWalker<string> {
 
 // NodeTree -> drop-in Shopify section (markup + {% schema %} + linked CSS).
 @Injectable()
-export class LiquidConverter {
+export class LiquidConverter implements ILiquidConverter {
   convert(doc: NodeTree): { liquid: string; css: string; template: string } {
     const walker = new LiquidNodeWalker();
     const body = walker.walk(doc, doc.root);

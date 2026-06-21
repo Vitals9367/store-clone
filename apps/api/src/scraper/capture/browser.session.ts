@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { chromium, type Browser, type Page } from "playwright";
+import type { IBrowserSession } from "@api/scraper/interfaces/browser-session.interface";
 
 const VIEWPORT = { width: 1440, height: 900 };
 const UA =
@@ -16,7 +17,7 @@ export interface OpenedPage {
  * hydrate (scroll to mount lazy content, force-reveal entrance animations).
  */
 @Injectable()
-export class BrowserSession {
+export class BrowserSession implements IBrowserSession {
   /** Launch Chromium, navigate, and fully hydrate the page for capture. */
   async open(url: string): Promise<OpenedPage> {
     const browser = await chromium.launch();

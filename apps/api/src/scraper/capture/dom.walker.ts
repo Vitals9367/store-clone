@@ -2,13 +2,14 @@ import { Injectable } from "@nestjs/common";
 import type { Page } from "playwright";
 import type { ElementOrTextNode, NodeId } from "@api/scraper/models/node-tree.model";
 import type { DomCapture } from "@api/scraper/capture/dom-capture.model";
+import type { IDomWalker } from "@api/scraper/interfaces/dom-walker.interface";
 
 /**
  * Walks the live DOM into a flat node tree. The walk itself runs in the BROWSER
  * via page.evaluate and must be fully self-contained (no module references).
  */
 @Injectable()
-export class DomWalker {
+export class DomWalker implements IDomWalker {
   async walk(page: Page): Promise<DomCapture> {
     return page.evaluate(inPageWalk);
   }

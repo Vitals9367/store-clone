@@ -4,9 +4,10 @@ import { BrowserSession } from "@api/scraper/capture/browser.session";
 import { DomWalker } from "@api/scraper/capture/dom.walker";
 import { StylesheetService } from "@api/scraper/capture/stylesheet.service";
 import { slugFor } from "@api/common/utils/slug.util";
+import type { ICapture } from "@api/scraper/interfaces/capture.interface";
 
 @Injectable()
-export class CaptureService {
+export class CaptureService implements ICapture {
   constructor(
     private readonly browser: BrowserSession,
     private readonly walker: DomWalker,

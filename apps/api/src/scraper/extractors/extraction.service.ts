@@ -6,9 +6,10 @@ import { MetaExtractor } from "@api/scraper/extractors/meta.extractor";
 import type { NodeTree } from "@api/scraper/models/node-tree.model";
 import type { StoreExtract } from "@api/scraper/models/store-extract.model";
 import { slugFor } from "@api/common/utils/slug.util";
+import type { IExtraction } from "@api/scraper/interfaces/extraction.interface";
 
 @Injectable()
-export class ExtractionService {
+export class ExtractionService implements IExtraction {
   constructor(
     private readonly productExtractor: ProductExtractor,
     private readonly colorExtractor: ColorExtractor,
