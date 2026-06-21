@@ -6,7 +6,6 @@ import { StylesheetService } from "./services/StylesheetService";
 import { AssetService } from "./services/AssetService";
 import { WidgetDetector } from "./services/WidgetDetector";
 import { ProductBinder } from "./services/ProductBinder";
-import { CaptureService } from "./services/CaptureService";
 import { LiquidConverter } from "./services/LiquidConverter";
 import { LiquidRenderer } from "./services/LiquidRenderer";
 import { CaptureFacade } from "./capture/capture.facade";
@@ -25,7 +24,6 @@ const SERVICES = [
   AssetService,
   WidgetDetector,
   ProductBinder,
-  CaptureService,
   LiquidConverter,
   LiquidRenderer,
   CaptureFacade,
