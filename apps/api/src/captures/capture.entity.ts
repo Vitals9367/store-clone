@@ -25,6 +25,9 @@ export class CaptureEntity {
   @Column({ name: "store_extract", type: "jsonb", nullable: true })
   storeExtract!: unknown | null;
 
+  @Column({ name: "preview_html", type: "text", nullable: true })
+  previewHtml!: string | null;
+
   @CreateDateColumn({ name: "created_at" })
   createdAt!: Date;
 }

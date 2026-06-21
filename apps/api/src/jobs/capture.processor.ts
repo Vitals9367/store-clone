@@ -3,7 +3,9 @@ import { Logger } from "@nestjs/common";
 import { type Job } from "bullmq";
 import { CAPTURE_QUEUE } from "./queue.constants";
 import { ClonerService } from "../cloner/cloner.service";
+import { LiquidRenderer } from "../cloner/services/LiquidRenderer";
 import { CaptureRepository } from "../captures/capture.repository";
+import type { PageDocument } from "../cloner/models/PageDocument";
 
 export interface CaptureJobData {
   url: string;
@@ -19,6 +21,7 @@ export class CaptureProcessor extends WorkerHost {
 
   constructor(
     private readonly cloner: ClonerService,
+    private readonly renderer: LiquidRenderer,
     private readonly captures: CaptureRepository
   ) {
     super();
@@ -28,7 +31,9 @@ export class CaptureProcessor extends WorkerHost {
     const { url } = job.data;
     this.logger.log(`capture job ${job.id}: ${url}`);
     const extract = await this.cloner.extractStore(url);
-    const entity = await this.captures.save(extract, "ready");
+    const doc = extract.nodeTree as PageDocument;
+    const previewHtml = await this.renderer.render(doc);
+    const entity = await this.captures.save(extract, "ready", previewHtml);
     return { captureId: entity.id };
   }
 }

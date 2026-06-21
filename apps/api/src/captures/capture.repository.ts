@@ -11,7 +11,11 @@ export class CaptureRepository {
     private readonly repo: Repository<CaptureEntity>
   ) {}
 
-  async save(extract: StoreExtract, status: CaptureStatus = "ready"): Promise<CaptureEntity> {
+  async save(
+    extract: StoreExtract,
+    status: CaptureStatus = "ready",
+    previewHtml?: string | null
+  ): Promise<CaptureEntity> {
     const nodeCount = Object.keys(extract.nodeTree.nodes).length;
     const entity = this.repo.create({
       sourceUrl: extract.source,
@@ -20,6 +24,7 @@ export class CaptureRepository {
       nodeCount,
       capturedAt: new Date(extract.capturedAt),
       storeExtract: extract,
+      previewHtml: previewHtml ?? null,
     });
     return this.repo.save(entity);
   }
@@ -28,6 +33,12 @@ export class CaptureRepository {
     const entity = await this.repo.findOne({ where: { id } });
     if (!entity) throw new NotFoundException(`capture ${id} not found`);
     return entity.storeExtract as StoreExtract;
+  }
+
+  async findPreviewHtml(id: string): Promise<string | null> {
+    const entity = await this.repo.findOne({ where: { id }, select: ["id", "previewHtml"] });
+    if (!entity) throw new NotFoundException(`capture ${id} not found`);
+    return entity.previewHtml;
   }
 
   async list(): Promise<Pick<CaptureEntity, "id" | "slug" | "status" | "nodeCount" | "capturedAt" | "createdAt">[]> {
