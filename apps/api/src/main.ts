@@ -1,18 +1,24 @@
 import "reflect-metadata";
-import { NestFactory } from "@nestjs/core";
+import { join } from "path";
+
+import { Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+import { NestExpressApplication } from "@nestjs/platform-express";
+
 import { AppModule } from "@api/app.module";
-import { type Env } from "@api/config/env.validation";
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
-  const config = app.get(ConfigService<Env, true>);
+  const logger = new Logger("Bootstrap");
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger });
 
   app.enableCors();
+  app.useStaticAssets(join(process.cwd(), "data", "assets"), { prefix: "/assets" });
 
-  const port = config.get("PORT", { infer: true });
+  const config = app.get(ConfigService);
+  const port = config.get<number>("PORT") ?? 3001;
   await app.listen(port);
-  console.log(`API on http://localhost:${port}`);
+  logger.log(`API on http://localhost:${port}`);
 }
 
 bootstrap();

@@ -1,5 +1,3 @@
-/** Minimal types mirroring what the API actually returns. */
-
 export interface ColorToken {
   name: string;
   hex: string;
@@ -32,45 +30,36 @@ export interface ProductData {
   options: { name: string; values: string[] }[];
 }
 
-export interface NodeTree {
-  root: string;
-  nodes: Record<string, unknown>;
-  cssBundle?: string;
-  fonts?: unknown[];
-  assets?: Record<string, unknown>;
-  widgets?: unknown[];
-}
-
-/** The full StoreExtract delivered by GET /captures/:id */
-export interface StoreExtract {
+export interface PageData {
   source: string;
   slug: string;
   capturedAt: string;
   product: ProductData | null;
-  nodeTree: NodeTree;
-  /** Present once slice/01 lands */
-  colors?: ColorToken[];
-  /** Present once slice/02 lands */
-  typography?: Typography;
-  /** Present once slice/02 lands */
-  meta?: PageMeta;
-}
-
-/** Job result from BullMQ — returnvalue of CaptureProcessor.process() */
-export interface JobResult {
-  captureId: string;
+  nodeTree: {
+    version: string;
+    source: string;
+    capturedAt: string;
+    cssBundle: string;
+    inlineScripts: string[];
+    scriptUrls: string[];
+  };
+  colors: ColorToken[];
+  typography: Typography;
+  meta: PageMeta;
+  fontUrls: string[];
+  imageUrls: string[];
 }
 
 export interface JobStatus {
   id: string;
   state: string;
   progress: { percent?: number; stage?: string } | number | null;
-  result: JobResult | null;
+  result: { storeCloneId: string } | null;
   failedReason?: string;
 }
 
-export async function createJob(url: string): Promise<{ jobId: string }> {
-  const res = await fetch("/api/jobs", {
+export async function createJob(url: string): Promise<{ id: string }> {
+  const res = await fetch("/api/store-clone", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url }),
@@ -79,18 +68,17 @@ export async function createJob(url: string): Promise<{ jobId: string }> {
     const body = await res.json().catch(() => ({})) as { message?: string };
     throw new Error(body.message ?? "request failed");
   }
-  return res.json() as Promise<{ jobId: string }>;
+  return res.json() as Promise<{ id: string }>;
 }
 
-export async function fetchCapture(captureId: string): Promise<StoreExtract> {
-  const res = await fetch(`/api/captures/${captureId}`);
-  if (!res.ok) throw new Error(`capture ${captureId} not found`);
-  return res.json() as Promise<StoreExtract>;
+export async function fetchPageData(storeCloneId: string): Promise<PageData> {
+  const res = await fetch(`/api/store-clone/${storeCloneId}`);
+  if (!res.ok) throw new Error(`store clone ${storeCloneId} not found`);
+  return res.json() as Promise<PageData>;
 }
 
-/** Subscribe to a job's SSE stream. Returns an unsubscribe fn. */
 export function streamJob(jobId: string, onStatus: (s: JobStatus) => void): () => void {
-  const es = new EventSource(`/api/jobs/${jobId}/stream`);
+  const es = new EventSource(`/api/store-clone/${jobId}/stream`);
   es.onmessage = (e) => {
     const status = JSON.parse(e.data) as JobStatus;
     onStatus(status);

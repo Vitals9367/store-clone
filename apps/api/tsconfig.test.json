@@ -2,8 +2,12 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "rootDir": ".",
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "@api/*": ["src/*"],
+      "@tests/*": ["tests/*"]
+    }
   },
-  "include": ["src/**/*", "test/**/*"],
-  "exclude": ["test/live-extract.spec.ts", "dist"]
+  "include": ["src/**/*", "tests/**/*"],
+  "exclude": []
 }
